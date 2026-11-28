@@ -21,13 +21,13 @@
 | `waves-*`, `alarms-*` | 1600×860 (1.86:1) | 12장 |
 | `roles-*`, `schedules-*` | 1600×860 (1.86:1) | 13장 |
 
-## studio/ — NOVA Studio 화면 캡처 (4장)
+## studio/ — NOVA Studio 화면 캡처 (4·16·17장)
 
 | 파일 | 내용 |
 | --- | --- |
 | `alarm-layout-original.png` | Studio 운영 화면(Glass Horizon) 캡처 원본 3690×2172 |
 | `operations-light-original.png` | Studio 운영 화면(Glass Horizon, 라이트 테마) 캡처 원본 3690×2172. 고객사 현장명을 `샘플 물류센터 B동`으로 교체 (배경색으로 덮고 같은 폰트로 다시 씀) |
-| `layout-alarm-original.png` | Studio 3D 배치도 알람 화면(운영 진행 패널) 캡처 원본 3690×2172. 3D 공간 뷰 라벨의 고객사 현장명을 `샘플 물류센터 A동 3F`로 교체 (글자 픽셀만 주변으로 채운 뒤 같은 회색으로 다시 씀) |
+| `layout-alarm-original.png` | Studio 3D 알람 시연 화면 3792×2352. 브라우저 바와 주변 여백을 잘라내고 센터명을 `샘플 물류센터`로 변경한 무손실 이미지 |
 | `legacy/alarm-layout-original.png` | 이전에 쓰던 3D 배치도 알람 캡처 (상단 바의 이름·프로필 사진·프로젝트 파일명 가림) |
 
 공개 저장소라서 원본 좌측 상단의 고객사 현장명은 지우고, 같은 폰트(Pretendard Bold 54px, #f5f5f5)로 `샘플 물류센터 A동 3F`를 다시 써 넣었습니다. 지운 자리는 주변 픽셀로 채운 뒤 글자 아래에 옅은 그림자를 깔았고, 나머지는 원본 그대로입니다.
@@ -42,7 +42,7 @@
 - 자른 영역(원본 픽셀): x 127–3562, y 151–2008 → 3435×1857
 - WebP 품질 86
 
-`public/media/studio/layout-alarm.webp`(16장)는 `layout-alarm-original.png`에서 창 테두리(파란 포커스 테두리 포함)를 빼고 1.85:1로 잘라낸 것입니다.
+`public/media/studio/layout-alarm.webp`(16장)는 `layout-alarm-original.png`를 같은 크기로 WebP 변환한 것입니다.
 
-- 자른 영역(원본 픽셀): x 132–3556, y 157–2008 → 3424×1851
+- 첨부 캡처 4020×2848에서 x 114, y 318부터 3792×2352 영역만 보관
 - WebP 품질 86

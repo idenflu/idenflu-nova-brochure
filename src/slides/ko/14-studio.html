@@ -1,24 +1,31 @@
-<section class="page" aria-labelledby="studio-title" tabindex="-1" aria-roledescription="슬라이드" hidden>
-  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>NOVA Studio</span></header>
+<section class="page section-opening" aria-labelledby="studio-title" tabindex="-1" aria-roledescription="슬라이드" hidden>
+  <!--@include partials/product-topline.html product="studio" label="Studio" chapter="NOVA Studio"-->
   <div class="content">
-    <div class="heading-row"><div><h2 id="studio-title">운영 상태를,<br>3D 현장 위치와 함께.</h2></div><p>작업 진행·설비 상태·알람을 3D 현장 배치에 연결합니다.<br>전체 흐름 조망부터 다단 설비·알람 위치까지 한 화면에서 확인합니다.</p></div>
-    <div class="comparison-grid">
-      <article class="comparison-card">
-        <div class="comparison-title"><strong>전체 조망</strong><span>라인 배치 · 구역 간 흐름</span></div>
-        <figure class="dimension-figure"><!--@include partials/studio-overview.svg zone-a="보관" zone-b="분류" zone-c="출고" state-ok="정상" state-warn="병목" aria-label="보관·분류·출고 구역을 한 화면에 배치하고 분류 구역 앞 병목을 표시한 3D 전체 조망 개념도"--></figure>
-        <h3>여러 구역을 한 시점에서 비교</h3>
-        <p>컨베이어·분류 라인의 전체 배치와 구역 간 이동 흐름을 한눈에 확인합니다.<br>작업 진행과 대기·이상 구간을 같은 3D 화면에서 살펴봅니다.</p>
-        <small>확인할 정보 · 구역별 작업 현황 · 설비 상태 · 병목 구간</small>
+    <div class="heading-row">
+      <h2 id="studio-title">3D로 보는 물류 운영</h2>
+      <p>작업 진행과 설비 상태, 알람을 현장 배치에 표시합니다.</p>
+    </div>
+    <div class="studio-benefits">
+      <article class="studio-benefit">
+        <h3>라인 흐름과 병목을 한눈에</h3>
+        <figure class="studio-diagram"><!--@include partials/studio-overview.svg aria-label="A 보관 구역에서 B 분류 구역을 거쳐 C 출고 구역으로 이어지는 컨베이어. 분류 구역 앞에 병목이 표시됩니다."--></figure>
+        <ul class="studio-legend">
+          <li><span class="studio-marker" aria-hidden="true">A</span>보관</li>
+          <li><span class="studio-marker studio-marker-alert" aria-hidden="true">B</span>분류 병목</li>
+          <li><span class="studio-marker" aria-hidden="true">C</span>출고</li>
+        </ul>
       </article>
-      <article class="comparison-card">
-        <div class="comparison-title"><strong>입체 점검</strong><span>수직 구조 · 알람 위치</span></div>
-        <figure class="dimension-figure"><!--@include partials/studio-inspect.svg alarm-title="리프트 정지" alarm-time="14:32 · 3분 경과" aria-label="3개 층 구조에서 2층 리프트 알람 위치를 좁혀 보는 입체 점검 개념도"--></figure>
-        <h3>높이와 설비 간 공간 관계 확인</h3>
-        <p>다단 랙이나 높이가 다른 이송 설비의 입체 구조와 층간 연결을 확인합니다.<br>문제가 발생한 층·구역과 주변 연결 구조를 바로 좁혀 봅니다.</p>
-        <small>확인할 정보 · 설비 높이 · 층간 연결 · 알람 발생 위치</small>
+      <article class="studio-benefit">
+        <h3>알람 설비를 바로 확인</h3>
+        <figure class="studio-diagram"><!--@include partials/studio-inspect.svg aria-label="다단 랙의 2층 이송 구간과 리프트 위치에 알람을 표시한 3D 개념도"--></figure>
+        <p class="studio-alarm">
+          <span class="studio-marker studio-marker-alert" aria-hidden="true">!</span>
+          <strong>2층 리프트 정지</strong>
+          <time datetime="14:32">14:32</time>
+        </p>
       </article>
     </div>
-    <div class="message-band"><strong>알람·이력 위치 연계 · 기존 시스템 연동</strong><span>이상 발생 위치와 시점을 설비에 바로 연결하며, NOVA는 물론 기존 운영 시스템과도 연계합니다.</span></div>
+    <p class="studio-integration"><strong>기존 시스템을 유지한 채 도입</strong><span>NOVA 또는 기존 WMS·WCS 연동</span></p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>

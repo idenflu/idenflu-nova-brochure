@@ -53,7 +53,7 @@
     "challenge-title": "Empathy: Highlight three recurring pain points—disconnected priorities, growing multi-vendor integration cost, and tribal knowledge in exception handling.",
     "positioning-title": "Product suite: Clearly separate execution (WES/WCS), web operations (Workspace), and 3D spatial monitoring (Studio). Note that Studio can also connect to existing systems.",
     "architecture-title": "Concrete hook: Walk through a delayed outbound wave—spotting the lagging wave in Workspace and pinpointing the equipment fault in Studio.",
-    "workflow-title": "End-to-end load flow: Receiving, storage, transfer, and sorting/dispatch run as one connected workflow with results and exceptions reported upstream.",
+    "workflow-title": "NOVA WES sequences tasks, and WCS sends equipment commands and collects status. Show how Workspace tracks progress and manages permissions and schedules, while Studio maps task flow and alarms onto a 3D layout. Studio can also connect to an existing WMS or WCS.",
     "foundation-title": "Architecture value: Reuse Core Engine and Common Services while isolating site-specific rules and protocols in Edge Extensions to reduce rework.",
     "wes-title": "WES detail: Separate business decisions (Operation) from floor sequencing and bottleneck adjustments (Orchestration).",
     "wcs-title": "WCS credibility: Emphasize separating command acceptance from actual completion and verifying execution state before retries to prevent duplicate moves.",
@@ -64,13 +64,13 @@
     "workspace-management-title": "Workspace admin: Show governance controls—role-based permissions and auditable scheduled job runs.",
     "studio-title": "Studio overview: Combine full-line overview and close-up multi-level rack inspection in one 3D view. Connects to NOVA or existing WMS/WCS.",
     "offering-title": "Commercial flexibility (key slide): Customers can adopt only the 3D scene viewer, add monitoring panels, or deploy full NOVA WES/WCS integration.",
-    "studio-examples-title": "Studio 3D line view: Combine branching conveyor paths with throughput and availability panels.",
-    "studio-examples-more-title": "Studio 3D view: Inspect multi-tier racks and highlight faulty sections visually for faster dispatch to the floor.",
+    "studio-examples-title": "Trace conveyor branches and merges on the 3D layout. Point out utilization, throughput, and SLA at the top and progress by wave at the lower left.",
+    "studio-examples-more-title": "Use the active alarms list to check the type, severity, and time. Show how View location identifies the affected conveyor and nearby transfer routes on the 3D layout.",
     "studio-video-title": "The first video shows how the conveyor lines connect from several viewpoints. The second shows where an alarm occurs and how Studio displays equipment status.",
     "adoption-title": "Adoption options: Keep existing WMS and start at a bottleneck. Supports integrated or separated WES/WCS across on-premise, air-gapped or hybrid sites.",
     "delivery-title": "Phased delivery: Reduce risk across four phases—assess, core rollout, expand, optimize—validated with failure, reconnection and regression tests.",
     "measurement-title": "Honest KPIs: Agree on baseline scope and formulas first—traceability, response time, manual intervention and latency—before comparing before/after results.",
-    "references-title": "These cases cover retail, pharmaceutical and general logistics sites. Use site A’s daily volume, site B’s SKU count and site C’s hourly volume to describe each site’s scale.",
+    "references-title": "Site B’s pharmaceutical distribution center handles 4,300+ SKUs and uses WCS to operate 4 shuttle units, 2 miniload units, and 20+ workstations. Walk through automated storage and retrieval, order distribution and transfer, and weight checks. Use site C to illustrate inspection and sortation, and site A to show high-volume sortation with 3 sorters and approximately 310 discharge chutes.",
     "contact-title": "Closing: Propose an initial scoping workshop built around the three-item discovery checklist on the right."
   }
 }

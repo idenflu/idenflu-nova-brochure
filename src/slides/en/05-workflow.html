@@ -1,19 +1,46 @@
 <section class="page" aria-labelledby="workflow-title" tabindex="-1" aria-roledescription="slide" hidden>
-  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>Products in operation</span></header>
+  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>Product architecture</span></header>
   <div class="content">
-    <div class="heading-row"><h2 id="workflow-title">Follow the route from receiving to dispatch.</h2><p>Follow the numbered stops to see which instructions and results move with the load.</p></div>
-    <div class="route-layout">
-      <div class="route-map">
-        <!--@include partials/warehouse-route-scene.svg aria-label="Warehouse layout tracing a numbered route from the inbound dock through AS/RS, transfer conveyor and AMR to the sorter"-->
+    <h2 id="workflow-title">How NOVA connects to Workspace and Studio</h2>
+    <div class="product-map">
+      <article class="product-core">
+        <div class="product-heading">
+          <h3>NOVA</h3>
+          <p>Task execution and equipment integration</p>
+        </div>
+        <dl class="product-functions">
+          <div>
+            <dt>WES</dt>
+            <dd>Turns requests from ERP, WMS, and MES into tasks and coordinates their execution order.</dd>
+          </div>
+          <div>
+            <dt>WCS</dt>
+            <dd>Sends commands to automated storage, conveyors, and AMRs, and collects status and results.</dd>
+          </div>
+        </dl>
+      </article>
+      <div class="product-flow">
+        <span class="product-branches" aria-hidden="true"></span>
+        <p class="product-data"><strong>Shared operations data</strong>Task progress, equipment status, and alarms</p>
       </div>
-      <ol class="route-stops">
-        <li><h3>Receiving and induction</h3><p>Turn the inbound request into a task and check entry conditions.</p></li>
-        <li><h3>Storage and retrieval</h3><p>Store the load or retrieve the requested stock from the AS/RS.</p></li>
-        <li><h3>Transfer</h3><p>Move the load to the next process by conveyor, AGV or AMR.</p></li>
-        <li><h3>Sorting and dispatch</h3><p>Route the load to its destination in priority order.</p></li>
-      </ol>
+      <div class="product-apps">
+        <article class="product-app">
+          <div class="product-heading">
+            <h3>NOVA Workspace</h3>
+            <p>Web-based operations management</p>
+          </div>
+          <p>Track task progress and alarm history, and manage user permissions and operating schedules.</p>
+        </article>
+        <article class="product-app">
+          <div class="product-heading">
+            <h3>NOVA Studio</h3>
+            <p>3D site monitoring</p>
+          </div>
+          <p>See task flow and equipment status on a 3D site layout, and locate equipment that triggered an alarm.</p>
+          <small>Studio can also connect to an existing WMS or WCS.</small>
+        </article>
+      </div>
     </div>
-    <p class="route-result"><strong>Reporting back</strong>Completed quantities and exceptions go back to the upstream system to determine the next task.</p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>

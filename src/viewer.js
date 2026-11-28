@@ -64,7 +64,8 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
   }
 
   function slideChapter(slide) {
-    return slide.querySelector('.topline > span:last-child')?.textContent.trim() || '';
+    const header = slide.querySelector('.topline');
+    return header?.dataset.chapter || header?.querySelector(':scope > span:not(.brand)')?.textContent.trim() || '';
   }
 
   // Page labels are derived from slide order so slides can be added or reordered freely.

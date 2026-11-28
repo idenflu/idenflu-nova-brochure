@@ -1,24 +1,31 @@
-<section class="page" aria-labelledby="studio-title" tabindex="-1" aria-roledescription="slide" hidden>
-  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>NOVA Studio</span></header>
+<section class="page section-opening" aria-labelledby="studio-title" tabindex="-1" aria-roledescription="slide" hidden>
+  <!--@include partials/product-topline.html product="studio" label="Studio" chapter="NOVA Studio"-->
   <div class="content">
-    <div class="heading-row"><div><h2 id="studio-title">Operational status,<br>mapped in 3D space.</h2></div><p>Maps task progress, equipment status and alarms onto a 3D site layout.<br>Move seamlessly from full-line overview to close-up rack inspection.</p></div>
-    <div class="comparison-grid">
-      <article class="comparison-card">
-        <div class="comparison-title"><strong>Overview</strong><span>Full line · Zone-to-zone flow</span></div>
-        <figure class="dimension-figure"><!--@include partials/studio-overview.svg zone-a="Storage" zone-b="Sorting" zone-c="Shipping" state-ok="Normal" state-warn="Bottleneck" aria-label="3D overview of storage, sorting and shipping zones with a bottleneck flagged before sorting"--></figure>
-        <h3>Compare multiple zones at a glance</h3>
-        <p>Inspect overall conveyor and sortation layouts across zones from one vantage point.<br>Track task progress, waits and bottlenecks together in a single 3D view.</p>
-        <small>Shows · Task status by zone · Equipment status · Bottlenecks</small>
+    <div class="heading-row">
+      <h2 id="studio-title">3D warehouse monitoring</h2>
+      <p>See task progress, equipment status, and alarms on the site layout.</p>
+    </div>
+    <div class="studio-benefits">
+      <article class="studio-benefit">
+        <h3>Spot bottlenecks at a glance</h3>
+        <figure class="studio-diagram"><!--@include partials/studio-overview.svg aria-label="A conveyor connects A (storage), B (sorting), and C (shipping). A bottleneck is flagged before sorting."--></figure>
+        <ul class="studio-legend">
+          <li><span class="studio-marker" aria-hidden="true">A</span>Storage</li>
+          <li><span class="studio-marker studio-marker-alert" aria-hidden="true">B</span>Sorting delay</li>
+          <li><span class="studio-marker" aria-hidden="true">C</span>Shipping</li>
+        </ul>
       </article>
-      <article class="comparison-card">
-        <div class="comparison-title"><strong>Detail</strong><span>Vertical structure · Fault location</span></div>
-        <figure class="dimension-figure"><!--@include partials/studio-inspect.svg alarm-title="Lift stopped" alarm-time="14:32 · 3 min" aria-label="Three-level structure narrowed down to a lift alarm on level 2"--></figure>
-        <h3>Check heights and spatial relations</h3>
-        <p>Orbit around multi-level racks and elevated transfers to inspect vertical links.<br>Pinpoint the affected level or zone along with surrounding equipment.</p>
-        <small>Shows · Equipment height · Level links · Alarm locations</small>
+      <article class="studio-benefit">
+        <h3>Pinpoint the source of an alarm</h3>
+        <figure class="studio-diagram"><!--@include partials/studio-inspect.svg aria-label="A 3D view of multi-level racks highlights the lift alarm and adjoining conveyor on level 2."--></figure>
+        <p class="studio-alarm">
+          <span class="studio-marker studio-marker-alert" aria-hidden="true">!</span>
+          <strong>Level 2 lift stopped</strong>
+          <time datetime="14:32">14:32</time>
+        </p>
       </article>
     </div>
-    <div class="message-band"><strong>Alarm location mapping · Works with existing systems</strong><span>Pins faults and timestamps directly to equipment, working with NOVA or existing operating systems.</span></div>
+    <p class="studio-integration"><strong>Keep your existing systems</strong><span>Connects to NOVA or your WMS/WCS</span></p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>

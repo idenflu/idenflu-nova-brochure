@@ -1,19 +1,46 @@
 <section class="page" aria-labelledby="workflow-title" tabindex="-1" aria-roledescription="슬라이드" hidden>
-  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>제품과 현장</span></header>
+  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>제품 구성</span></header>
   <div class="content">
-    <div class="heading-row"><h2 id="workflow-title">입고에서 출고까지, 화물의 이동 경로.</h2><p>도면의 번호를 따라가면 각 지점에서 오가는 지시와 결과를 볼 수 있습니다.</p></div>
-    <div class="route-layout">
-      <div class="route-map">
-        <!--@include partials/warehouse-route-scene.svg aria-label="입고 도크에서 자동창고, 이송 컨베이어와 AMR을 거쳐 소터까지 번호 순서로 이어지는 화물 이동 경로 배치도"-->
+    <h2 id="workflow-title">NOVA와 운영 화면의 연결</h2>
+    <div class="product-map">
+      <article class="product-core">
+        <div class="product-heading">
+          <h3>NOVA</h3>
+          <p>작업 실행 · 설비 연동</p>
+        </div>
+        <dl class="product-functions">
+          <div>
+            <dt>WES</dt>
+            <dd>ERP·WMS·MES의 요청을 작업으로 구성하고 실행 순서를 조율합니다.</dd>
+          </div>
+          <div>
+            <dt>WCS</dt>
+            <dd>자동창고·컨베이어·AMR에 작업 지시를 보내고 상태와 결과를 수집합니다.</dd>
+          </div>
+        </dl>
+      </article>
+      <div class="product-flow">
+        <span class="product-branches" aria-hidden="true"></span>
+        <p class="product-data"><strong>공통 운영 데이터</strong>작업 진행 · 설비 상태 · 알람</p>
       </div>
-      <ol class="route-stops">
-        <li><h3>입고·투입</h3><p>입고 요청을 작업으로 만들고 투입 조건을 확인합니다.</p></li>
-        <li><h3>보관·반출</h3><p>자동창고에 보관하거나 요청한 재고를 꺼냅니다.</p></li>
-        <li><h3>공정 간 이송</h3><p>컨베이어와 무인 이송 장비로 다음 공정에 전달합니다.</p></li>
-        <li><h3>분류·출고</h3><p>우선순위와 목적지에 맞춰 분류하고 출고합니다.</p></li>
-      </ol>
+      <div class="product-apps">
+        <article class="product-app">
+          <div class="product-heading">
+            <h3>NOVA Workspace</h3>
+            <p>웹 운영 관리</p>
+          </div>
+          <p>작업 진행과 알람 이력을 확인하고 사용자 권한과 운영 일정을 관리합니다.</p>
+        </article>
+        <article class="product-app">
+          <div class="product-heading">
+            <h3>NOVA Studio</h3>
+            <p>3D 현장 모니터링</p>
+          </div>
+          <p>작업 흐름과 설비 상태를 3D 배치도에서 보고, 알람이 발생한 설비의 위치를 찾습니다.</p>
+          <small>기존 WMS·WCS와도 연동할 수 있습니다.</small>
+        </article>
+      </div>
     </div>
-    <p class="route-result"><strong>결과 반영</strong>완료 수량과 예외를 상위 시스템에 전달하고 다음 작업을 결정합니다.</p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>
