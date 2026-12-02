@@ -1,46 +1,17 @@
-<section class="page" aria-labelledby="workflow-title" tabindex="-1" aria-roledescription="슬라이드" hidden>
+<section data-chapter="{{ui.chapterProducts}}" class="page" aria-labelledby="workflow-title" tabindex="-1" aria-roledescription="슬라이드" hidden>
   <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>제품 구성</span></header>
   <div class="content">
-    <h2 id="workflow-title">NOVA와 운영 화면의 연결</h2>
-    <div class="product-map">
-      <article class="product-core">
-        <div class="product-heading">
-          <h3>NOVA</h3>
-          <p>작업 실행 · 설비 연동</p>
-        </div>
-        <dl class="product-functions">
-          <div>
-            <dt>WES</dt>
-            <dd>ERP·WMS·MES의 요청을 작업으로 구성하고 실행 순서를 조율합니다.</dd>
-          </div>
-          <div>
-            <dt>WCS</dt>
-            <dd>자동창고·컨베이어·AMR에 작업 지시를 보내고 상태와 결과를 수집합니다.</dd>
-          </div>
-        </dl>
-      </article>
-      <div class="product-flow">
-        <span class="product-branches" aria-hidden="true"></span>
-        <p class="product-data"><strong>공통 운영 데이터</strong>작업 진행 · 설비 상태 · 알람</p>
-      </div>
-      <div class="product-apps">
-        <article class="product-app">
-          <div class="product-heading">
-            <h3>NOVA Workspace</h3>
-            <p>웹 운영 관리</p>
-          </div>
-          <p>작업 진행과 알람 이력을 확인하고 사용자 권한과 운영 일정을 관리합니다.</p>
-        </article>
-        <article class="product-app">
-          <div class="product-heading">
-            <h3>NOVA Studio</h3>
-            <p>3D 현장 모니터링</p>
-          </div>
-          <p>작업 흐름과 설비 상태를 3D 배치도에서 보고, 알람이 발생한 설비의 위치를 찾습니다.</p>
-          <small>기존 WMS·WCS와도 연동할 수 있습니다.</small>
-        </article>
-      </div>
+    <div class="heading-row"><h2 id="workflow-title">업무 요청에서 설비 실행,<br>운영 화면까지.</h2><p>NOVA는 상위 시스템과 설비 사이에서 작업 흐름을 조율하고, 운영 데이터는 Workspace와 Studio에 연결합니다.</p></div>
+    <div class="architecture-rail">
+      <article class="architecture-end"><span class="number">01 / HOST</span><h3>ERP · WMS · MES</h3><p>주문 · 작업 요청 · 기준정보</p><small>재고·업무 계획은 상위 시스템과 역할 분담</small></article>
+      <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>요청 / 결과</small></div>
+      <article class="architecture-core"><span class="number">02 / EXECUTION</span><h3>NOVA</h3><div class="architecture-modules"><div><strong>WES</strong><span>업무 판단 · 실행 조율</span></div><div><strong>WCS</strong><span>설비 지시 · 상태 수집</span></div></div><p>공통 모델 · Core Engine · Agent</p></article>
+      <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>지시 / 상태</small></div>
+      <article class="architecture-end"><span class="number">03 / EQUIPMENT</span><h3>자동화 설비</h3><p>AS/RS · Conveyor · Sorter · AMR</p><small>PLC · 설비 컨트롤러 · 로봇 관제</small></article>
     </div>
+    <div class="architecture-data"><span></span><strong>공통 운영 데이터</strong><small>작업 진행 · 설비 상태 · 알람</small><span></span></div>
+    <div class="architecture-apps"><article><span class="number">OPERATE</span><h3>NOVA Workspace</h3><p>작업 추적, 운영 관리, 권한·일정</p></article><article><span class="number">VISUALIZE</span><h3>NOVA Studio</h3><p>2.5D·3D 현장 배치와 상태·알람</p></article></div>
+    <p class="note bottom-note">Studio는 NOVA뿐 아니라 기존 운영 시스템에서도 필요한 데이터를 연계할 수 있습니다. 설비 제어기의 물리 제어 책임은 연동 명세에 따라 구분합니다.</p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>

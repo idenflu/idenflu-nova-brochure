@@ -4,7 +4,7 @@
 
 > 이 저장소는 공개 저장소입니다. 고객사명, 실제 프로젝트명, 개인 이름이나 프로필 사진이 보이는 원본은 그대로 올리지 말고, 가린 뒤 보관하세요.
 
-## workspace/ — NOVA Workspace 화면 시안 (4·11·12·13장)
+## workspace/ — NOVA Workspace 화면 시안 (8·10·18·19장)
 
 | 파일 | 내용 |
 | --- | --- |
@@ -16,12 +16,12 @@
 
 | 출력 | CSS 해상도 (×2 렌더링) | 사용 위치 |
 | --- | --- | --- |
-| `waves-wide-*` | 1920×1011 (1.9:1) | 4장 |
-| `overview-*` | 1440×1058 (1.36:1) | 11장 |
-| `waves-*`, `alarms-*` | 1600×860 (1.86:1) | 12장 |
-| `roles-*`, `schedules-*` | 1600×860 (1.86:1) | 13장 |
+| `waves-wide-*` | 1920×1011 (1.9:1) | 10장 |
+| `overview-*` | 1440×1058 (1.36:1) | 8장 |
+| `waves-*`, `alarms-*` | 1600×860 (1.86:1) | 18장 |
+| `roles-*`, `schedules-*` | 1600×860 (1.86:1) | 19장 |
 
-## studio/ — NOVA Studio 화면 캡처 (4·16·17장)
+## studio/ — NOVA Studio 화면 캡처 (9·10·21장)
 
 | 파일 | 내용 |
 | --- | --- |
@@ -32,17 +32,17 @@
 
 공개 저장소라서 원본 좌측 상단의 고객사 현장명은 지우고, 같은 폰트(Pretendard Bold 54px, #f5f5f5)로 `샘플 물류센터 A동 3F`를 다시 써 넣었습니다. 지운 자리는 주변 픽셀로 채운 뒤 글자 아래에 옅은 그림자를 깔았고, 나머지는 원본 그대로입니다.
 
-`public/media/studio/alarm-layout.webp`는 위 원본에서 브라우저 창 테두리를 빼고 4장 이미지 칸 비율(1.9:1)로 잘라낸 것입니다.
+`public/media/studio/alarm-layout.webp`는 위 원본에서 브라우저 창 테두리를 빼고 10장 이미지 칸 비율(1.9:1)로 잘라낸 것입니다.
 
 - 자른 영역(원본 픽셀): x 113–3576, y 167–1990 → 3463×1823
 - WebP 품질 86
 
-`public/media/studio/operations-light.webp`(17장)는 `operations-light-original.png`에서 창 테두리를 빼고 17장 이미지 칸 비율(1.85:1)로 잘라낸 것입니다.
+`public/media/studio/operations-light.webp`(9장)는 `operations-light-original.png`에서 창 테두리를 빼고 9장 이미지 칸 비율(1.85:1)로 잘라낸 것입니다.
 
 - 자른 영역(원본 픽셀): x 127–3562, y 151–2008 → 3435×1857
 - WebP 품질 86
 
-`public/media/studio/layout-alarm.webp`(16장)는 `layout-alarm-original.png`를 같은 크기로 WebP 변환한 것입니다.
+`public/media/studio/layout-alarm.webp`(21장)는 `layout-alarm-original.png`를 같은 크기로 WebP 변환한 것입니다.
 
 - 첨부 캡처 4020×2848에서 x 114, y 318부터 3792×2352 영역만 보관
 - WebP 품질 86

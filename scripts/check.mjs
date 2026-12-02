@@ -65,10 +65,12 @@ for (const locale of locales) {
 
   const slideFiles = listSlides(locale.lang);
   const seenIds = new Set();
+  const detailTargets = new Set();
 
   slideFiles.forEach((file, index) => {
     const where = `slides/${locale.lang}/${file}`;
     const html = read(path.join(src, 'slides', locale.lang, file));
+    for (const match of html.matchAll(/data-slide-target="([^"]+)"/g)) detailTargets.add(match[1]);
 
     // Section opening tag & hidden state.
     const sectionTag = html.match(/<section\b[^>]*>/)?.[0];
@@ -120,7 +122,10 @@ for (const locale of locales) {
     }
   });
 
-  // Verify overview shortcut targets exist in this locale.
+  // Verify overview shortcuts and in-deck detail links exist in this locale.
+  for (const target of detailTargets) {
+    if (!seenIds.has(target)) fail(`slides/${locale.lang}: missing detail target "${target}"`);
+  }
   for (const target of overviewTargets) {
     if (!seenIds.has(target)) fail(`slides/${locale.lang}: missing overview shortcut target "${target}"`);
   }

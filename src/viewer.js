@@ -65,7 +65,7 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
 
   function slideChapter(slide) {
     const header = slide.querySelector('.topline');
-    return header?.dataset.chapter || header?.querySelector(':scope > span:not(.brand)')?.textContent.trim() || '';
+    return slide.dataset.chapter || header?.dataset.chapter || header?.querySelector(':scope > span:not(.brand)')?.textContent.trim() || '';
   }
 
   // Page labels are derived from slide order so slides can be added or reordered freely.
@@ -116,6 +116,14 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
       return;
     }
     button.addEventListener('click', () => jumpFromOverview(index));
+  });
+
+  // In-deck detail links preserve navigation history and work in both languages.
+  const slideIndices = new Map(slides.map((slide, index) => [slide.getAttribute('aria-labelledby'), index]));
+  deck.querySelectorAll('[data-slide-target]').forEach(button => {
+    const index = slideIndices.get(button.dataset.slideTarget);
+    if (index === undefined) { button.hidden = true; return; }
+    button.addEventListener('click', () => showSlide(index, { historyMode: 'push' }), { signal });
   });
 
   let lastChapter = null;

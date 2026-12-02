@@ -1,46 +1,17 @@
-<section class="page" aria-labelledby="workflow-title" tabindex="-1" aria-roledescription="slide" hidden>
+<section data-chapter="{{ui.chapterProducts}}" class="page" aria-labelledby="workflow-title" tabindex="-1" aria-roledescription="slide" hidden>
   <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>Product architecture</span></header>
   <div class="content">
-    <h2 id="workflow-title">How NOVA connects to Workspace and Studio</h2>
-    <div class="product-map">
-      <article class="product-core">
-        <div class="product-heading">
-          <h3>NOVA</h3>
-          <p>Task execution and equipment integration</p>
-        </div>
-        <dl class="product-functions">
-          <div>
-            <dt>WES</dt>
-            <dd>Turns requests from ERP, WMS, and MES into tasks and coordinates their execution order.</dd>
-          </div>
-          <div>
-            <dt>WCS</dt>
-            <dd>Sends commands to automated storage, conveyors, and AMRs, and collects status and results.</dd>
-          </div>
-        </dl>
-      </article>
-      <div class="product-flow">
-        <span class="product-branches" aria-hidden="true"></span>
-        <p class="product-data"><strong>Shared operations data</strong>Task progress, equipment status, and alarms</p>
-      </div>
-      <div class="product-apps">
-        <article class="product-app">
-          <div class="product-heading">
-            <h3>NOVA Workspace</h3>
-            <p>Web-based operations management</p>
-          </div>
-          <p>Track task progress and alarm history, and manage user permissions and operating schedules.</p>
-        </article>
-        <article class="product-app">
-          <div class="product-heading">
-            <h3>NOVA Studio</h3>
-            <p>3D site monitoring</p>
-          </div>
-          <p>See task flow and equipment status on a 3D site layout, and locate equipment that triggered an alarm.</p>
-          <small>Studio can also connect to an existing WMS or WCS.</small>
-        </article>
-      </div>
+    <div class="heading-row"><h2 id="workflow-title">From work requests to equipment<br>execution and visibility.</h2><p>NOVA coordinates work between upstream systems and equipment, connecting shared operating data to Workspace and Studio.</p></div>
+    <div class="architecture-rail">
+      <article class="architecture-end"><span class="number">01 / HOST</span><h3>ERP · WMS · MES</h3><p>Orders · Work requests · Master data</p><small>Inventory and planning remain with the agreed upstream system</small></article>
+      <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>Requests / Results</small></div>
+      <article class="architecture-core"><span class="number">02 / EXECUTION</span><h3>NOVA</h3><div class="architecture-modules"><div><strong>WES</strong><span>Business rules · Orchestration</span></div><div><strong>WCS</strong><span>Commands · State collection</span></div></div><p>Common models · Core Engine · Agents</p></article>
+      <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>Commands / Status</small></div>
+      <article class="architecture-end"><span class="number">03 / EQUIPMENT</span><h3>Automation</h3><p>AS/RS · Conveyor · Sorter · AMR</p><small>PLC · Equipment controllers · Fleet managers</small></article>
     </div>
+    <div class="architecture-data"><span></span><strong>Shared operations data</strong><small>Tasks · Equipment status · Alarms</small><span></span></div>
+    <div class="architecture-apps"><article><span class="number">OPERATE</span><h3>NOVA Workspace</h3><p>Task tracking, operations, roles and schedules</p></article><article><span class="number">VISUALIZE</span><h3>NOVA Studio</h3><p>2.5D / 3D layouts, status and alarms</p></article></div>
+    <p class="note bottom-note">Studio can connect to NOVA or existing operations systems. Physical-control responsibilities follow the equipment integration contract.</p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>
