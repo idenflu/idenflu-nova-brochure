@@ -559,6 +559,8 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
     if (event.key.toLowerCase() === 'f' && !fullscreenButton.disabled) { event.preventDefault(); toggleFullscreen(); return; }
     if (event.key.toLowerCase() === 'p' && printButton) { event.preventDefault(); triggerPrintOrPdf(); return; }
     if (event.key === 'N' && event.shiftKey && speakerNotes) { event.preventDefault(); setSpeakerNotesOpen(speakerNotes.hidden); return; }
+    // A focused, horizontally scrollable comparison table keeps its native arrow keys.
+    if (readingLayout.matches && event.target.closest('.quality-table-wrap')) return;
     if (readingLayout.matches && !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     const destinations = { ArrowRight: current + 1, ArrowDown: current + 1, PageDown: current + 1, ArrowLeft: current - 1, ArrowUp: current - 1, PageUp: current - 1, Home: 0, End: slides.length - 1 };
     if (event.key === ' ' && !event.target.closest('button, a, [role="button"]')) destinations[' '] = current + (event.shiftKey ? -1 : 1);
