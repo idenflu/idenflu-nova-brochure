@@ -756,7 +756,7 @@ button { font: inherit; }
 .quality-scroll-hint { display: none; }
 .quality-table-wrap { margin-top: 20px; }
 .quality-table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); font-size: 15px; line-height: 1.45; text-align: center; }
-.quality-table th, .quality-table td { padding: 8.5px 10px; border: 1px solid var(--line); vertical-align: middle; }
+.quality-table th, .quality-table td { padding: 11px 10px; border: 1px solid var(--line); vertical-align: middle; }
 .quality-table th:first-child { width: 15%; text-align: left; padding-inline: 15px; }
 .quality-table thead th { position: relative; height: 68px; padding-block: 12px; background: #edf2fa; color: var(--ink); font-weight: 550; }
 .quality-table thead th:first-child { background: var(--surface); }
@@ -769,7 +769,6 @@ button { font: inherit; }
 .quality-table tbody td { color: var(--muted); background-color: #fff; }
 .quality-table tbody tr:first-child td { font-weight: 550; color: var(--ink); }
 .quality-table tbody td:nth-child(4) { background-color: #f0f5fc; color: #284f85; }
-.quality-table tbody tr:nth-child(2) td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quality-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; }
 .quality-state::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .quality-on { color: var(--accent-ink); }
