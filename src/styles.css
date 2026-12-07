@@ -736,30 +736,30 @@ button { font: inherit; }
 .detail-jump:hover { background: #eaf1fd; border-color: #8aa7d2; }
 .theme-dark .detail-jump { border-color: #506179; color: var(--accent); }
 .theme-dark .detail-jump:hover { background: #26364d; }
-.architecture-rail { display: grid; grid-template-columns: minmax(0,1fr) 92px minmax(0,1.6fr) 92px minmax(0,1fr); align-items: stretch; margin-top: 24px; }
+.architecture-rail { display: grid; grid-template-columns: minmax(0,1fr) 76px minmax(0,2.45fr) 76px minmax(0,1fr); align-items: center; flex: 1; margin-top: 24px; }
 .architecture-end, .architecture-core { display: flex; flex-direction: column; justify-content: center; padding: 18px 21px; border: 1px solid var(--line); }
-.architecture-end { background: var(--surface); }
+.architecture-end { min-height: 244px; background: var(--surface); }
 .architecture-end h3, .architecture-core h3 { margin-top: 12px; font-size: 25px; }
 .architecture-end p { margin-top: 8px; color: var(--muted); font-size: 16px; }
 .architecture-end small { margin-top: 16px; color: var(--subtle); font-size: 14px; }
-.architecture-core { background: #1e2b3e; color: white; border-color: #1e2b3e; }
-.architecture-core .number, .architecture-core p { color: var(--accent); }
+.architecture-core { padding: 20px 22px 22px; background: #1e2b3e; color: white; border-color: #1e2b3e; }
+.architecture-core > .number, .architecture-foundation { color: var(--accent); }
 .architecture-core h3 { font-size: 34px; line-height: 1.1; }
-.architecture-core p { margin-top: 13px; font-size: 13px; }
-.architecture-modules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.architecture-foundation { margin-top: 8px; font-size: 13px; text-align: center; }
+.architecture-modules { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
 .architecture-modules > div { display: grid; gap: 5px; padding: 11px 13px; background: #2d405b; }
 .architecture-modules strong { color: #eaf1ff; font-size: 22px; }
 .architecture-modules span { color: #d1dceb; font-size: 14px; }
 .architecture-arrow { display: grid; align-content: center; justify-items: center; gap: 4px; color: var(--accent-ink); text-align: center; }
 .architecture-arrow span { font-size: 31px; line-height: 1; }
 .architecture-arrow small { font-size: 11px; }
-.architecture-data { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 0 14px; color: var(--accent-ink); }
-.architecture-data span { width: 60px; height: 1px; background: #b7cae7; }
-.architecture-data small { color: var(--muted); font-size: 14px; }
-.architecture-apps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.architecture-apps article { padding: 16px 24px; border: 1px solid var(--line); border-top: 2px solid var(--accent-ink); background: var(--surface); }
-.architecture-apps h3 { margin-top: 6px; font-size: 25px; }
-.architecture-apps p { margin-top: 6px; color: var(--muted); font-size: 16px; }
+.architecture-data { display: grid; justify-items: center; gap: 2px; padding: 8px 0; color: #eaf1ff; text-align: center; }
+.architecture-data::before, .architecture-data::after { content: ""; width: 1px; height: 9px; background: #8daee1; }
+.architecture-data small { color: #c2d1e7; font-size: 13px; }
+.architecture-apps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.architecture-apps article { min-width: 0; padding: 12px 14px; border-top: 2px solid #8daee1; background: var(--surface); color: var(--ink); }
+.architecture-apps h4 { margin-top: 4px; font-size: 20px; }
+.architecture-apps p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .focus-layout { display: grid; grid-template-columns: minmax(0,590px) minmax(0,1fr); align-items: center; gap: 36px; flex: 1; min-height: 0; margin-top: 24px; }
 .focus-figure { min-width: 0; }
 .focus-figure .example-media { height: auto; aspect-ratio: 1.36 / 1; border: 1px solid var(--line); }
@@ -837,10 +837,9 @@ button { font: inherit; }
   .benefit-outcome h3 { font-size: 22px; }
   .value-strip, .architecture-rail, .architecture-apps, .focus-layout, .scenario-views, .case-grid, .adoption-entry, .metrics-expanded { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .slide-bottom-line { flex-direction: column; align-items: flex-start; }
-  .architecture-rail { margin-top: 22px; gap: 8px; }
+  .architecture-rail { flex: none; margin-top: 22px; gap: 8px; }
+  .architecture-end { min-height: 0; }
   .architecture-arrow span { transform: rotate(90deg); }
-  .architecture-data { flex-wrap: wrap; gap: 8px; }
-  .architecture-data span { display: none; }
   .focus-layout { flex: none; margin-top: 22px; }
   .focus-points article { padding: 16px 0; }
   .focus-points h3 { font-size: 20px; }

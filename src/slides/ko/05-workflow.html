@@ -5,12 +5,16 @@
     <div class="architecture-rail">
       <article class="architecture-end"><span class="number">01 / HOST</span><h3>ERP · WMS · MES</h3><p>주문 · 작업 요청 · 기준정보</p><small>재고·업무 계획은 상위 시스템과 역할 분담</small></article>
       <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>요청 / 결과</small></div>
-      <article class="architecture-core"><span class="number">02 / EXECUTION</span><h3>NOVA</h3><div class="architecture-modules"><div><strong>WES</strong><span>업무 판단 · 실행 조율</span></div><div><strong>WCS</strong><span>설비 지시 · 상태 수집</span></div></div><p>공통 모델 · Core Engine · Agent</p></article>
+      <article class="architecture-core">
+        <span class="number">02 / PLATFORM</span><h3>NOVA</h3>
+        <div class="architecture-modules"><div><strong>WES</strong><span>업무 판단 · 실행 조율</span></div><div><strong>WCS</strong><span>설비 지시 · 상태 수집</span></div></div>
+        <p class="architecture-foundation">공통 모델 · Core Engine · Agent</p>
+        <div class="architecture-data"><strong>공통 운영 데이터</strong><small>작업 진행 · 설비 상태 · 알람</small></div>
+        <div class="architecture-apps"><article><span class="number">OPERATE</span><h4>NOVA Workspace</h4><p>작업 추적, 운영 관리, 권한·일정</p></article><article><span class="number">VISUALIZE</span><h4>NOVA Studio</h4><p>3D 현장 배치와 상태·알람</p></article></div>
+      </article>
       <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>지시 / 상태</small></div>
       <article class="architecture-end"><span class="number">03 / EQUIPMENT</span><h3>자동화 설비</h3><p>AS/RS · Conveyor · Sorter · AMR</p><small>PLC · 설비 컨트롤러 · 로봇 관제</small></article>
     </div>
-    <div class="architecture-data"><span></span><strong>공통 운영 데이터</strong><small>작업 진행 · 설비 상태 · 알람</small><span></span></div>
-    <div class="architecture-apps"><article><span class="number">OPERATE</span><h3>NOVA Workspace</h3><p>작업 추적, 운영 관리, 권한·일정</p></article><article><span class="number">VISUALIZE</span><h3>NOVA Studio</h3><p>2.5D·3D 현장 배치와 상태·알람</p></article></div>
     <p class="note bottom-note">Studio는 NOVA뿐 아니라 기존 운영 시스템에서도 필요한 데이터를 연계할 수 있습니다. 설비 제어기의 물리 제어 책임은 연동 명세에 따라 구분합니다.</p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>

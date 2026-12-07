@@ -5,11 +5,11 @@
   "languageShort": "EN",
   "meta": {
     "title": "IDENFLU | NOVA Logistics Automation Platform",
-    "description": "NOVA connects existing warehouse systems and automation, from WES/WCS execution to web operations and 2.5D / 3D monitoring.",
+    "description": "NOVA connects existing warehouse systems and automation, from WES/WCS execution to web operations and 3D monitoring.",
     "ogLocale": "en_US",
     "ogImage": "og-image-en.png",
     "ogTitle": "NOVA Logistics Automation Platform | IDENFLU",
-    "ogDescription": "NOVA connects existing warehouse systems and automation, from WES/WCS execution to web operations and 2.5D / 3D monitoring.",
+    "ogDescription": "NOVA connects existing warehouse systems and automation, from WES/WCS execution to web operations and 3D monitoring.",
     "ogImageAlt": "Complex operations. One connected flow. NOVA integrated WES/WCS"
   },
   "ui": {
@@ -58,9 +58,9 @@
   "notes": {
     "cover-title": "Introduce the customer value: connect existing systems and equipment from execution through monitoring.",
     "challenge-title": "Explain the three customer challenges: disconnected business decisions and execution, growing integration complexity, and experience-led exception responses. NOVA addresses each through consistent execution, standardized integration, and unified monitoring. Next, introduce the roles of the three products that provide these capabilities.",
-    "positioning-title": "Introduce the three complementary roles: WES/WCS for execution and equipment integration, Workspace for web operations management, and Studio for 2.5D/3D spatial monitoring. Studio can also connect to existing systems.",
+    "positioning-title": "Introduce the three complementary roles: WES/WCS for execution and equipment integration, Workspace for web operations management, and Studio for 3D spatial monitoring. Studio can also connect to existing systems.",
     "architecture-title": "Follow W-1042 through linked work and equipment data: Workspace, WES, WCS, Studio, and operator response. Actual recovery and restart follow the agreed site permissions and procedures.",
-    "workflow-title": "Show NOVA between existing host systems and equipment controllers, with shared operating data for both applications.",
+    "workflow-title": "Show the NOVA platform between upstream systems and automation equipment. Within NOVA, WES and WCS handle execution and integration, while Workspace and Studio use shared operations data. Distinguish the existing responsibilities of host systems and equipment controllers.",
     "foundation-title": "Explain how Operation, Orchestration and the Agent Layer share Core Engine and Common Services. Apply site-specific rules and interfaces through extensions, and verify actual reuse and change impact against site conditions.",
     "wes-title": "Distinguish business decisions (Operation) from execution coordination (Orchestration). Apply business conditions to sequencing, routes, exception assessment, site rules and approval criteria.",
     "wcs-title": "Show how WCS connects diverse equipment in one execution flow. Distinguish command acceptance from actual completion, and check execution state and duplicate execution risk before reconnecting or retrying. Define device control and fleet responsibilities with the relevant systems.",
@@ -69,7 +69,7 @@
     "workspace-title": "Explain three jobs: see operating status, trace work and manage rules. This is a concept screen with sample data.",
     "workspace-operations-title": "Connect wave progress and equipment alarms to understand shipment delays. Compare released, active and completed work and identify which equipment requires review.",
     "workspace-management-title": "Show how role-based permissions and recurring job management clarify who can act and when work runs. Review frequency, next run and recent results using the concept screens.",
-    "studio-title": "Use 2.5D for an overview and 3D for spatial context. Data and interfaces determine the scope of existing-system integration.",
+    "studio-title": "Use the 3D facility layout to review overall task progress, spatial relationships and alarm locations. Data and interfaces determine the scope of existing-system integration.",
     "offering-title": "Compare the scope of operations panels, spatial models (scenes) and data integration. Choose viewer resources, monitoring screens or full NOVA integration based on the customer’s existing systems and responsibilities.",
     "studio-examples-more-title": "Use the active alarms list to check the type, severity, and time. Show how View location identifies the affected conveyor and nearby transfer routes on the 3D layout.",
     "studio-video-title": "The first demonstration explores facility layout and connected conveyor lines from 3D viewpoints. The second shows the location of an alarm and the displayed equipment status.",

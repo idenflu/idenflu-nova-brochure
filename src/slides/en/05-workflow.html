@@ -5,12 +5,16 @@
     <div class="architecture-rail">
       <article class="architecture-end"><span class="number">01 / HOST</span><h3>ERP · WMS · MES</h3><p>Orders · Work requests · Master data</p><small>Inventory and planning remain with the agreed upstream system</small></article>
       <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>Requests / Results</small></div>
-      <article class="architecture-core"><span class="number">02 / EXECUTION</span><h3>NOVA</h3><div class="architecture-modules"><div><strong>WES</strong><span>Business rules · Orchestration</span></div><div><strong>WCS</strong><span>Commands · State collection</span></div></div><p>Common models · Core Engine · Agents</p></article>
+      <article class="architecture-core">
+        <span class="number">02 / PLATFORM</span><h3>NOVA</h3>
+        <div class="architecture-modules"><div><strong>WES</strong><span>Business rules · Orchestration</span></div><div><strong>WCS</strong><span>Commands · State collection</span></div></div>
+        <p class="architecture-foundation">Common models · Core Engine · Agents</p>
+        <div class="architecture-data"><strong>Shared operations data</strong><small>Tasks · Equipment status · Alarms</small></div>
+        <div class="architecture-apps"><article><span class="number">OPERATE</span><h4>NOVA Workspace</h4><p>Task tracking, operations, roles and schedules</p></article><article><span class="number">VISUALIZE</span><h4>NOVA Studio</h4><p>3D layouts, status and alarms</p></article></div>
+      </article>
       <div class="architecture-arrow" aria-hidden="true"><span>↔</span><small>Commands / Status</small></div>
       <article class="architecture-end"><span class="number">03 / EQUIPMENT</span><h3>Automation</h3><p>AS/RS · Conveyor · Sorter · AMR</p><small>PLC · Equipment controllers · Fleet managers</small></article>
     </div>
-    <div class="architecture-data"><span></span><strong>Shared operations data</strong><small>Tasks · Equipment status · Alarms</small><span></span></div>
-    <div class="architecture-apps"><article><span class="number">OPERATE</span><h3>NOVA Workspace</h3><p>Task tracking, operations, roles and schedules</p></article><article><span class="number">VISUALIZE</span><h3>NOVA Studio</h3><p>2.5D / 3D layouts, status and alarms</p></article></div>
     <p class="note bottom-note">Studio can connect to NOVA or existing operations systems. Physical-control responsibilities follow the equipment integration contract.</p>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
