@@ -643,7 +643,7 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
   document.querySelectorAll('.language-button').forEach(link => urls.set(link.hreflang, link.href));
   const translations = JSON.parse(document.getElementById('deck-translations').textContent);
   // Keep the same fullscreen root while replacing localized content and metadata.
-  const metadata = 'title, meta[name="description"], meta[property], link[rel="canonical"], link[rel="alternate"], link[rel="icon"], link[rel="apple-touch-icon"], link[rel="stylesheet"]';
+  const metadata = 'title, meta[name="description"], meta[property], link[rel="canonical"], link[rel="alternate"], link[rel="icon"], link[rel="apple-touch-icon"], link[rel="stylesheet"], script[type="application/ld+json"]';
   const base = document.createElement('base');
   base.href = urls.get(initialLanguage);
   document.head.prepend(base);
@@ -662,7 +662,7 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
     if (language !== root.lang) {
       if (!editions.has(language)) {
         const doc = new DOMParser().parseFromString(translations[language], 'text/html');
-        doc.querySelectorAll('script:not(#deck-i18n):not(#deck-notes)').forEach(node => node.remove());
+        doc.body.querySelectorAll('script:not(#deck-i18n):not(#deck-notes)').forEach(node => node.remove());
         editions.set(language, { head: [...doc.head.querySelectorAll(metadata)], body: doc.body });
       }
       lifetime?.abort();

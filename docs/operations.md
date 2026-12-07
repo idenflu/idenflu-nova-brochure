@@ -1,6 +1,6 @@
 # 통합 운영 시나리오
 
-## 19. 출고 지연 인지부터 대응까지
+## 20. 출고 지연 인지부터 대응까지
 
 출고 웨이브 W-1042가 지연되고 설비 알람이 발생한 상황을 예로 들어, 작업·설비 정보를 연결하여 Workspace·WES·WCS·Studio와 운영자의 확인 및 대응 흐름을 설명한다.
 
@@ -8,12 +8,12 @@
 | --- | --- | --- |
 | 1. 지연 인지 | Workspace | W-1042, 완료율 65% |
 | 2. 영향 작업 파악 | WES | 대기 210건, 업무 우선순위 검토 |
-| 3. 설비 상태 확인 | WCS | 컨베이어 CV-B02, 작업 수행 상태 확인 |
-| 4. 이상 위치 확인 | Studio | 출고 이송 구간의 알람 위치를 3D 배치에서 확인 |
-| 5. 조치 및 정상화 확인 | 운영자 | 현장 절차에 따라 조치하고 작업 상태와 결과를 대조 |
+| 3. 설비 상태 확인 | WCS | 출고 컨베이어 CV-14의 작업 수행 상태 확인 |
+| 4. 이상 위치 확인 | Studio | 3D 배치에서 CV-14의 구동부 알람 위치 확인 |
+| 5. 조치 및 정상화 확인 | 운영자 | 현장 절차에 따라 조치한 뒤 설비 상태와 작업 결과를 대조 |
 
 공통 작업·설비 데이터를 바탕으로 운영자는 지연 업무, 영향을 받는 작업, 관련 설비와 알람 위치를 연결해 확인할 수 있다. 실제 조치와 작업 재개 조건은 현장에서 합의된 권한과 복구 절차에 따른다.
 
 이 시나리오는 예시 데이터로 구성되었다.
 
-[반영 슬라이드](../src/slides/ko/19-architecture.html) · [Workspace 예시 화면](../public/media/workspace/waves-wide-ko.webp) · [Studio 시연 화면](../public/media/studio/alarm-layout.webp)
+[반영 슬라이드](../src/slides/ko/20-architecture.html) · [Workspace 예시 화면](../public/media/workspace/waves-wide-ko.webp) · [Studio 시연 화면](../public/media/studio/alarm-layout.webp)

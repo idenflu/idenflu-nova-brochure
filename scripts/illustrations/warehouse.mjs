@@ -1,6 +1,6 @@
-// Generates the shared dark warehouse scene in two variants (same projection as slides 10/14):
-//   warehouse-route-scene.svg  slide 5 — numbered stops and a route that rides on the equipment
-//   warehouse-cover-scene.svg  slide 1 — the same site with vehicle routes (matches the cover caption)
+// Generates the shared dark warehouse scene in two variants (shared equipment and Studio projection):
+//   warehouse-route-scene.svg  — numbered stops and a route that rides on the equipment
+//   warehouse-cover-scene.svg  — the same site with vehicle routes (matches the cover caption)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

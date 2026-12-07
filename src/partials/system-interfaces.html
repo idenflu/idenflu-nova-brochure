@@ -1,4 +1,10 @@
 <div class="integration-diagram system-flow" role="group" aria-label="{{aria-label}}">
+  <div class="integration-connector integration-connector-pair">
+    <strong class="exchange-end">System Agent</strong>
+    <div><span>{{pipe-out}}</span><i class="integration-arrow" aria-hidden="true"></i></div>
+    <div><i class="integration-arrow integration-arrow-return" aria-hidden="true"></i><span>{{pipe-in}}</span></div>
+    <strong class="exchange-end">NOVA Operation</strong>
+  </div>
   <div class="integration-panel integration-host">
     <div class="integration-heading"><span class="number">EXTERNAL</span><h3>{{ext-title}}</h3></div>
     <div class="integration-rows">
@@ -24,10 +30,6 @@
       <div class="integration-feature"><strong>{{sa-2-title}}</strong><small>{{sa-2-sub}}</small></div>
       <div class="integration-feature"><strong>{{sa-3-title}}</strong><small>{{sa-3-sub}}</small></div>
     </div>
-  </div>
-  <div class="integration-connector integration-connector-pair">
-    <div><span>{{pipe-out}}</span><i class="integration-arrow" aria-hidden="true"></i></div>
-    <div><i class="integration-arrow integration-arrow-return" aria-hidden="true"></i><span>{{pipe-in}}</span></div>
   </div>
   <div class="integration-panel integration-operation">
     <div class="integration-heading"><span class="number">CONSISTENT WORKFLOW</span><h3>NOVA Operation</h3></div>

@@ -1,5 +1,5 @@
-// Generates src/partials/studio-overview.svg and studio-inspect.svg (slide 14)
-// using the same dimetric projection as equipment-illust.svg (slide 10).
+// Generates src/partials/studio-overview.svg and studio-inspect.svg
+// using the same dimetric projection as equipment-illust.svg.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ const partials = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 
 const CY = 0.4;
 let acc = [];
-// Camera: x axis → (AX), y axis → (AY). Default matches slide 10; overview uses a flatter bird's-eye.
+// Camera: x axis → (AX), y axis → (AY). Default matches the equipment scenes; overview uses a flatter bird's-eye.
 let AX = [1, CY], AY = [-1, CY];
 const r = n => +n.toFixed(1);
 const P = (x, y, z = 0) => { const p = [r(x * AX[0] + y * AY[0]), r(x * AX[1] + y * AY[1] - z)]; acc.push(p); return p; };
@@ -15,7 +15,7 @@ const pts = (...ps) => ps.map(p => p.join(',')).join(' ');
 const poly = (ps, fill, extra = '') => `<polygon points="${pts(...ps)}" fill="${fill}"${extra}/>`;
 const line = (a, b, attrs) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${attrs}/>`;
 const FONT = 'font-family="Pretendard Variable, Pretendard, sans-serif"';
-// Muted slate-blue palette shared with equipment.mjs (slide 10); amber is reserved for the alarm.
+// Muted slate-blue palette shared with equipment.mjs; amber is reserved for the alarm.
 const ACCENT = '#4f78b4';
 const AMBER = '#bf8638', AMBER_INK = '#805316', AMBER_BG = '#fbf5ea', AMBER_LINE = '#e2cca4';
 const RIB = 'stroke="#a3b1c4" stroke-width="0.8"';

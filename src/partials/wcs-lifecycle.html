@@ -1,3 +1,15 @@
+<div class="wcs-lifecycle">
+  <div class="integration-heading"><span class="number">LIFECYCLE</span><h3>{{lifecycle-title}}</h3></div>
+  <div class="wcs-lifecycle-flow">
+    <div class="wcs-track" aria-label="{{lifecycle-title}}">
+      <div><strong>{{node-1}}</strong></div><span class="track-arrow" aria-hidden="true">→</span>
+      <div><strong>{{node-2}}</strong><small>{{bracket-1}}</small></div><span class="track-arrow" aria-hidden="true">→</span>
+      <div><strong>{{node-3}}</strong><small>{{bracket-2}}</small></div><span class="track-arrow" aria-hidden="true">→</span>
+      <div><strong>{{node-4}}</strong></div>
+    </div>
+    <p class="wcs-recovery-note">{{checkpoint-label}}</p>
+  </div>
+</div>
 <div class="integration-diagram wcs-flow" role="group" aria-label="{{aria-label}}">
   <div class="integration-panel">
     <div class="integration-heading"><span class="number">EXECUTION LAYER</span><h3>NOVA WES</h3></div>
@@ -27,17 +39,5 @@
       <div class="integration-feature"><div class="integration-feature-title"><strong>{{eq-2-title}}</strong><span class="integration-tag">{{eq-2-badge}}</span></div><small>{{eq-2-sub}}</small></div>
       <div class="integration-feature"><div class="integration-feature-title"><strong>{{eq-3-title}}</strong><span class="integration-tag">{{eq-3-badge}}</span></div><small>{{eq-3-sub}}</small></div>
     </div>
-  </div>
-</div>
-<div class="wcs-lifecycle">
-  <div class="integration-heading"><span class="number">LIFECYCLE</span><h3>{{lifecycle-title}}</h3></div>
-  <div class="wcs-lifecycle-flow">
-    <div class="wcs-track" aria-label="{{lifecycle-title}}">
-      <div><strong>{{node-1}}</strong></div><span class="track-arrow" aria-hidden="true">→</span>
-      <div><strong>{{node-2}}</strong><small>{{bracket-1}}</small></div><span class="track-arrow" aria-hidden="true">→</span>
-      <div><strong>{{node-3}}</strong><small>{{bracket-2}}</small></div><span class="track-arrow" aria-hidden="true">→</span>
-      <div><strong>{{node-4}}</strong></div>
-    </div>
-    <p class="wcs-recovery-note">{{checkpoint-label}}</p>
   </div>
 </div>

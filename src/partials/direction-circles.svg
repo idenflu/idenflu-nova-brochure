@@ -1,0 +1,46 @@
+<svg class="direction-circles" viewBox="0 0 520 470" role="img" aria-label="{{description}}" xmlns="http://www.w3.org/2000/svg">
+  <g aria-hidden="true">
+    <!-- Each disc shows its outer arc and the arc cut by its neighbour. -->
+    <g stroke="white" stroke-width="2.25" stroke-linejoin="round">
+      <path fill="#c4daed" d="M197.067 292.458 A153 153 0 1 1 412.933 157.542 A153 153 0 0 0 197.067 292.458 Z"/>
+      <path fill="#b9d1eb" d="M322.933 292.458 A153 153 0 1 1 107.067 157.542 A153 153 0 0 0 322.933 292.458 Z"/>
+      <path fill="#d1e1f3" d="M260 173.271 A153 153 0 1 1 260 420.729 A153 153 0 0 0 260 173.271 Z"/>
+    </g>
+
+    <g fill="none" stroke="#365c85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <!-- The same module appears in each layer of the stack. -->
+      <g transform="translate(235 45)">
+        <path fill="#8eaed1" d="m3 27 22-11 22 11-22 11Z"/>
+        <path fill="#d9e8f6" d="m3 20 22-11 22 11-22 11Z"/>
+        <path fill="#f4f8fc" d="M3 13 25 2l22 11-22 11Z"/>
+        <path fill="#4779ad" stroke="none" d="m19 13 6-3 6 3-6 3Z"/>
+      </g>
+      <!-- Different endpoints connect to a common interface. -->
+      <g transform="translate(107 287)">
+        <path d="M12 8h7a6 6 0 0 1 6 6v7m-13 9h7a6 6 0 0 0 6-6v-3h9"/>
+        <rect x="1" y="3" width="11" height="10" rx="2" fill="#f4f8fc"/>
+        <circle cx="6.5" cy="30" r="5.5" fill="#f4f8fc"/>
+        <rect x="33" y="12" width="15" height="17" rx="2.5" fill="#e1edf8"/>
+        <path d="M38 18h5m-5 5h5" stroke="#4779ad"/>
+      </g>
+      <!-- Repeated header and panel treatments identify a common UI system. -->
+      <g transform="translate(374 287)">
+        <rect x="1" y="2" width="37" height="28" rx="3" fill="#c0d6ec"/>
+        <rect x="10" y="8" width="38" height="28" rx="3" fill="#f4f8fc"/>
+        <path d="M11 16h36m-25 1v18"/>
+        <rect x="26" y="21" width="14" height="4" rx="1.5" fill="#4779ad" stroke="none"/>
+      </g>
+    </g>
+    <g fill="#263f5d" text-anchor="middle" class="direction-petal-label">
+      <text x="260" y="113">{{modules}}</text>
+      <text x="131" y="351">{{interfaces1}}<tspan x="131" dy="25">{{interfaces2}}</tspan></text>
+      <text x="399" y="351">{{design1}}<tspan x="399" dy="25">{{design2}}</tspan></text>
+    </g>
+
+    <circle cx="260" cy="244" r="80" fill="white" stroke="#8ba8c9" stroke-width="1.25"/>
+    <g text-anchor="middle" class="direction-hub-copy">
+      <text x="260" y="215" class="direction-hub-brand" fill="#506986">NOVA</text>
+      <text x="260" y="248" class="direction-hub-label" fill="#245aa7">{{site1}}<tspan x="260" dy="28">{{site2}}</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -131,6 +131,53 @@ function headLinks(locale, locales) {
   return links.map(link => `${link}\n`).join('');
 }
 
+function structuredData(locale, locales) {
+  if (!siteUrl) return '';
+  const homeUrl = pageUrl(locales[0].output);
+  const url = pageUrl(locale.output);
+  const organizationId = `${homeUrl}#organization`;
+  const productId = `${homeUrl}#nova`;
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': organizationId,
+        name: 'IDENFLU',
+        alternateName: '아이덴플루',
+        url: 'https://idenflu.com/',
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': productId,
+        name: 'NOVA',
+        description: locale.meta.description,
+        applicationCategory: 'BusinessApplication',
+        url: homeUrl,
+        image: new URL(locale.meta.ogImage, siteUrl).href,
+        publisher: { '@id': organizationId },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: locale.meta.title,
+        description: locale.meta.description,
+        inLanguage: locale.lang,
+        mainEntity: { '@id': productId },
+        publisher: { '@id': organizationId },
+      },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(graph).replaceAll('<', '\\u003c')}</script>\n`;
+}
+
+function writeSitemap(locales) {
+  if (!siteUrl) return;
+  const entries = locales.map(locale => `  <url><loc>${escapeHtml(pageUrl(locale.output))}</loc></url>`).join('\n');
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
+}
+
 function languageBlocks(locale, locales) {
   const others = locales.filter(other => other !== locale);
   const alternates = headLinks(locale, locales);
@@ -171,7 +218,7 @@ function build() {
     const i18n = JSON.stringify(locale.ui).replaceAll('<', '\\u003c');
     const notes = JSON.stringify(locale.notes || {}).replaceAll('<', '\\u003c');
     const pdfAttr = withPdf ? ` data-pdf="${escapeHtml(`${base}nova-brochure-${locale.lang}.pdf`)}"` : '';
-    const raw = { styles: '', viewer: '', translations: '', slides, i18n, notes, pdfAttr, ...languageBlocks(locale, locales) };
+    const raw = { styles: '', viewer: '', translations: '', slides, i18n, notes, pdfAttr, structuredData: structuredData(locale, locales), ...languageBlocks(locale, locales) };
     const html = render(template, data, raw, locale.lang);
     return { locale, data, raw, html };
   });
@@ -187,6 +234,7 @@ function build() {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
   }
+  writeSitemap(locales);
   const mode = [publicOnly && 'public-only', withPdf && 'with-pdf', clientName && `client=${clientName}`].filter(Boolean).join(', ');
   console.log(`built ${locales.map(l => l.output).join(', ')}${mode ? ` (${mode})` : ''} in ${Math.round(performance.now() - started)}ms`);
 }
@@ -206,7 +254,7 @@ if (watch) {
 }
 
 if (serve) {
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4', '.webp': 'image/webp', '.pdf': 'application/pdf' };
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml; charset=utf-8', '.mp4': 'video/mp4', '.webp': 'image/webp', '.pdf': 'application/pdf' };
   const port = Number(process.env.PORT) || 5173;
   http.createServer((req, res) => {
     let file = path.join(dist, decodeURIComponent(new URL(req.url, 'http://x').pathname));
