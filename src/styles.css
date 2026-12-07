@@ -755,7 +755,7 @@ button { font: inherit; }
 .quality-scroll-hint { display: none; }
 .quality-table-wrap { margin-top: 20px; }
 .quality-table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); font-size: 15px; line-height: 1.45; text-align: center; }
-.quality-table th, .quality-table td { padding: 11px 10px; border: 1px solid var(--line); vertical-align: middle; }
+.quality-table th, .quality-table td { padding: 8px 10px; border: 1px solid var(--line); vertical-align: middle; }
 .quality-table th:first-child { width: 15%; text-align: left; padding-inline: 15px; }
 .quality-table thead th { position: relative; height: 68px; padding-block: 12px; background: #edf2fa; color: var(--ink); font-weight: 550; }
 .quality-table thead th:first-child { background: var(--surface); }
@@ -766,10 +766,11 @@ button { font: inherit; }
 .quality-table thead th small { position: absolute; top: 9px; right: 9px; padding: 2px 6px; border: 1px solid #526987; border-radius: 3px; color: #d4e2fa; font-size: 10px; letter-spacing: .025em; }
 .quality-table tbody th { color: var(--ink); background: var(--surface); font-weight: 550; }
 .quality-table tbody td { color: var(--muted); background-color: #fff; }
+.quality-table tbody small { display: block; margin-top: 2px; color: var(--subtle); font-size: 12px; font-weight: 400; }
 .quality-table tbody tr:first-child td { font-weight: 550; color: var(--ink); }
 .quality-table tbody td:nth-child(4) { background-color: #f0f5fc; color: #284f85; }
-.quality-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; }
-.quality-state::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.quality-state { display: inline-block; font-size: 21px; font-weight: 650; line-height: 1; }
+.quality-legend { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; font-weight: 400; }
 .quality-on { color: var(--accent-ink); }
 .quality-off { color: #657387; }
 .quality-common { display: flex; align-items: center; gap: 19px; margin-top: 14px; padding: 13px 18px; background: var(--surface); border-left: 3px solid var(--accent-ink); }

@@ -16,18 +16,18 @@
 
 - 대표 화면은 출고 운영 현황 대시보드이며, 출고 지시·처리 완료·진행 작업·알람, 시간대별 처리량 및 최근 알람을 표시한다.
 - 화면은 예시 데이터로 구성한 시안이다. 웹 애플리케이션임을 표현하기 위해 슬라이드에서 브라우저 프레임을 사용한다.
-[슬라이드 원본](../src/slides/ko/11-workspace.html) · [화면 시안 원본](../assets-src/workspace/screens.html)
+[반영 슬라이드](../src/slides/ko/11-workspace.html) · [화면 시안 원본](../assets-src/workspace/screens.html)
 
 ## 12. 작업 진행과 설비 알람
 
 - 웨이브별 지시·진행·완료 수량을 비교하고, 지연된 작업의 구역별 진행과 연관 알람을 확인한다.
 - 설비 알람 목록에서 발생 중인 이상과 경과, 해당 설비의 조치 가이드를 살펴본다.
 
-[슬라이드 원본](../src/slides/ko/12-workspace-operations.html)
+[반영 슬라이드](../src/slides/ko/12-workspace-operations.html)
 
 ## 13. 권한과 스케줄 관리
 
 - 역할별로 메뉴의 조회·배정·변경·승인 권한과 소속 사용자를 확인한다.
 - 정기 작업의 실행 주기, 다음 실행 시각과 최근 실행 결과를 관리한다.
 
-[슬라이드 원본](../src/slides/ko/13-workspace-management.html)
+[반영 슬라이드](../src/slides/ko/13-workspace-management.html)

@@ -1,6 +1,6 @@
 # NOVA 브로슈어
 
-아이덴플루 NOVA(WES/WCS 통합 플랫폼) 소개용 웹 슬라이드 덱입니다. 플랫폼 소개부터 제품별 기능과 기술 구조, 운영 사례, 도입 방식까지 순서대로 설명합니다. `src/`의 원본을 작은 Node 빌드 스크립트로 합쳐, 언어별로 HTML 한 파일씩 `dist/`에 만듭니다. 외부 프레임워크는 쓰지 않습니다.
+아이덴플루 NOVA(WES/WCS 통합 플랫폼) 소개용 웹 슬라이드 덱입니다. 플랫폼 소개부터 제품별 기능과 기술 구조, 운영 사례, 도입 방식까지 순서대로 설명합니다. 콘텐츠는 [docs/](docs/index.md)를 기준으로 관리하고, 이를 반영한 `src/`의 화면 구성 소스를 Node 빌드 스크립트로 합쳐 언어별 HTML을 `dist/`에 만듭니다. 외부 프레임워크는 쓰지 않습니다.
 
 ## 시작하기
 
@@ -24,13 +24,14 @@ npm run watch        # 서버 없이 빌드 + 변경 감지
 ## 폴더 구성
 
 ```
+docs/                  주제별 콘텐츠 기준 원본 (Markdown)
 src/
   template.html        문서 뼈대 (head, 하단 컨트롤, 목차 대화상자)
   styles.css           전체 스타일
   viewer.js            슬라이드 뷰어 스크립트
   locales/ko.json      언어별 메타 정보 · UI 문구 · 출력 경로
   locales/en.json
-  slides/ko/NN-이름.html   슬라이드 한 장 = 파일 하나 (파일명 순서대로 이어 붙임)
+  slides/ko/NN-이름.html   콘텐츠를 반영한 슬라이드 HTML (파일명 순서대로 이어 붙임)
   slides/en/NN-이름.html
   partials/*.svg       여러 슬라이드에서 쓰는 큰 일러스트
 public/                그대로 dist/에 복사되는 정적 파일 (브랜드·공유 이미지, 제품 화면, 시연 영상)
@@ -87,7 +88,7 @@ dist/                  빌드 결과 (git에 올리지 않음)
 
 ## 슬라이드 추가 · 수정
 
-각 슬라이드는 `src/slides/<언어>/` 안의 파일 하나이고, 파일명 순서대로 이어 붙습니다. 기존 파일을 복사해 시작하는 것이 가장 쉽습니다. 순서를 바꾸려면 파일명 앞 번호를 바꾸세요.
+내용을 수정할 때는 먼저 [주제별 콘텐츠 문서](docs/index.md)를 갱신하고, 이를 국문·영문 슬라이드와 발표자 노트에 반영합니다. 각 슬라이드의 화면은 `src/slides/<언어>/` 안의 파일 하나로 구현되며, 파일명 순서대로 이어 붙습니다. 순서를 바꾸려면 파일명 앞 번호와 문서의 연결 정보를 갱신하세요.
 
 ```html
 <section class="page" aria-labelledby="example-title" tabindex="-1" aria-roledescription="슬라이드" hidden>

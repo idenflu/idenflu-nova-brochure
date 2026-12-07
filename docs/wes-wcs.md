@@ -8,7 +8,7 @@ Operation(업무 판단), Orchestration(실행 조율), Agent Layer(시스템·�
 - **Common Services** — 권한, 감사 이력, 알림, 실시간 전달, 설정, 스케줄
 - **Edge Extension** — 현장별 마감·우선순위·예외 기준, 외부 메시지·인터페이스, 설비별 프로토콜·상태 코드 반영
 
-[슬라이드 원본](../src/slides/ko/06-foundation.html)
+[반영 슬라이드](../src/slides/ko/06-foundation.html)
 
 ## 07. WES — 업무 우선순위를 현장 실행 순서로
 
@@ -26,7 +26,7 @@ Operation(업무 판단), Orchestration(실행 조율), Agent Layer(시스템·�
 
 실행 흐름은 요청 검증 → 작업 구성 → 실행 순서 조율 → 설비 작업 지시 → 결과 반영이다.
 
-[슬라이드 원본](../src/slides/ko/07-wes.html)
+[반영 슬라이드](../src/slides/ko/07-wes.html)
 
 ## 08. WCS — 설비 지시와 결과를 공통 기준으로
 
@@ -38,7 +38,7 @@ Equipment Agent는 설비·제어기·관제 시스템의 규격 차이를 수�
 
 주요 연동 대상은 통합 제어기·PLC(컨베이어, 수직 이송기, 소터), 설비 컨트롤러(AS/RS, 셔틀, DPS/DAS), AGV·AMR 관제다.
 
-[슬라이드 원본](../src/slides/ko/08-wcs.html)
+[반영 슬라이드](../src/slides/ko/08-wcs.html)
 
 ## 09. System Agent — 상위 시스템 연동
 
@@ -48,7 +48,7 @@ API 요청·응답, 비동기 메시지·이벤트, 파일·레거시 배치의 
 - 접수 응답, 완료 통지, 타임아웃과 재처리, 수동 확인 기준
 - 정상·장애·재연결 시나리오를 포함한 연동 검증
 
-[슬라이드 원본](../src/slides/ko/09-interfaces.html)
+[반영 슬라이드](../src/slides/ko/09-interfaces.html)
 
 ## 10. Equipment Agent — 설비 연동
 
@@ -61,4 +61,4 @@ API 요청·응답, 비동기 메시지·이벤트, 파일·레거시 배치의 
 | 분류 | 크로스벨트 소터, 틸트 트레이 소터 | 목적지 분류 지시 및 슈트별 실적 수집 |
 | 피킹·분배 | DPS, DAS | 표시기 수량 점등 및 작업자 완료 확인 |
 
-[슬라이드 원본](../src/slides/ko/10-agents.html)
+[반영 슬라이드](../src/slides/ko/10-agents.html)

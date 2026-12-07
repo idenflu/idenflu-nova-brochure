@@ -12,4 +12,4 @@
 
 수치는 기존 사례의 운영 규모다. NOVA 적용 여부나 도입 전후의 개선율을 의미하지 않는다. 사례 이미지는 설비 배치 예시다. 실제 도입 효과는 사례별 실측 결과를 확보한 후 추가한다.
 
-[슬라이드 원본](../src/slides/ko/20-references.html) · [공식 구축 사례](https://idenflu.com/business#references)
+[반영 슬라이드](../src/slides/ko/20-references.html) · [공식 구축 사례](https://idenflu.com/business#references)

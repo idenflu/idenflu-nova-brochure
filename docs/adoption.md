@@ -15,7 +15,7 @@
 - 온프레미스, 폐쇄망, 하이브리드 환경을 현장별로 검토한다.
 - 구성 방식은 프로세스·설비·벤더, 처리량·피크 변동, 운영 조직·변경 주기를 고려해 결정한다.
 
-[슬라이드 원본](../src/slides/ko/21-adoption.html) · [제공 범위 비교](../src/slides/ko/18-offering.html)
+[반영 슬라이드](../src/slides/ko/21-adoption.html) · [제공 범위 비교](../src/slides/ko/18-offering.html)
 
 ## 22. 단계별 구축과 운영 지원
 
@@ -26,7 +26,7 @@
 | 업무·설비 확장 | 추가 모듈과 현장 확장의 변경 영향 검토 | 확장 범위, 회귀 시험 |
 | 운영 고도화 | 운영 지표 비교, 운영·복구 절차 정비 | 측정 결과, 운영 개선 기준 |
 
-[슬라이드 원본](../src/slides/ko/22-delivery.html)
+[반영 슬라이드](../src/slides/ko/22-delivery.html)
 
 ## 23. 도입 효과의 측정
 
@@ -47,7 +47,7 @@
 
 계산식은 협의용 예시다. 측정 기간, 대상, 제외 조건, 시각 동기화, 누락 데이터를 합의한 뒤 성과를 판단한다.
 
-[슬라이드 원본](../src/slides/ko/23-measurement.html)
+[반영 슬라이드](../src/slides/ko/23-measurement.html)
 
 ## 24. 도입 상담
 
@@ -68,4 +68,4 @@
 - 주소 서울 구로구 디지털로 300, 12층 1248호
 - [도입 검토 체크리스트](https://idenflu.com/resources/adoption-checklist)
 
-[슬라이드 원본](../src/slides/ko/24-contact.html) · [구축 단계](../src/slides/ko/22-delivery.html)
+[반영 슬라이드](../src/slides/ko/24-contact.html) · [구축 단계](../src/slides/ko/22-delivery.html)

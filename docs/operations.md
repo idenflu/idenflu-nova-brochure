@@ -16,4 +16,4 @@
 
 이 시나리오는 예시 데이터로 구성되었다.
 
-[슬라이드 원본](../src/slides/ko/19-architecture.html) · [Workspace 예시 화면](../public/media/workspace/waves-wide-ko.webp) · [Studio 시연 화면](../public/media/studio/alarm-layout.webp)
+[반영 슬라이드](../src/slides/ko/19-architecture.html) · [Workspace 예시 화면](../public/media/workspace/waves-wide-ko.webp) · [Studio 시연 화면](../public/media/studio/alarm-layout.webp)
