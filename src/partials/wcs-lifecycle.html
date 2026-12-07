@@ -1,0 +1,43 @@
+<div class="integration-diagram wcs-flow" role="group" aria-label="{{aria-label}}">
+  <div class="integration-panel">
+    <div class="integration-heading"><span class="number">EXECUTION LAYER</span><h3>NOVA WES</h3></div>
+    <ul class="integration-wes-list"><li>{{wes-item-1}}</li><li>{{wes-item-2}}</li><li>{{wes-item-3}}</li></ul>
+  </div>
+  <div class="integration-connector integration-connector-pair">
+    <div><span>{{dispatch-label}}</span><i class="integration-arrow" aria-hidden="true"></i></div>
+    <div><i class="integration-arrow integration-arrow-return" aria-hidden="true"></i><span>{{status-label}}</span></div>
+  </div>
+  <div class="integration-panel integration-core">
+    <div class="integration-heading integration-heading-inline"><h3>NOVA WCS</h3><span class="number">EQUIPMENT AGENT</span></div>
+    <div class="wcs-functions">
+      <div class="integration-feature"><strong>{{mod-1-title}}</strong><small>{{mod-1-sub}}</small></div>
+      <div class="integration-feature"><strong>{{mod-2-title}}</strong><small>{{mod-2-sub}}</small></div>
+      <div class="integration-feature"><strong>{{mod-3-title}}</strong><small>{{mod-3-sub}}</small></div>
+      <div class="integration-feature"><strong>{{mod-4-title}}</strong><small>{{mod-4-sub}}</small></div>
+    </div>
+  </div>
+  <div class="integration-connector integration-connector-pair">
+    <div><i class="integration-arrow" aria-hidden="true"></i></div>
+    <div><i class="integration-arrow integration-arrow-return" aria-hidden="true"></i></div>
+  </div>
+  <div class="integration-panel integration-equipment">
+    <div class="integration-heading integration-equipment-heading"><h3>{{equipment-title}}</h3><span class="number">EQUIPMENT</span></div>
+    <div class="integration-rows">
+      <div class="integration-feature"><div class="integration-feature-title"><strong>{{eq-1-title}}</strong><span class="integration-tag">{{eq-1-badge}}</span></div><small>{{eq-1-sub}}</small></div>
+      <div class="integration-feature"><div class="integration-feature-title"><strong>{{eq-2-title}}</strong><span class="integration-tag">{{eq-2-badge}}</span></div><small>{{eq-2-sub}}</small></div>
+      <div class="integration-feature"><div class="integration-feature-title"><strong>{{eq-3-title}}</strong><span class="integration-tag">{{eq-3-badge}}</span></div><small>{{eq-3-sub}}</small></div>
+    </div>
+  </div>
+</div>
+<div class="wcs-lifecycle">
+  <div class="integration-heading"><span class="number">LIFECYCLE</span><h3>{{lifecycle-title}}</h3></div>
+  <div class="wcs-lifecycle-flow">
+    <div class="wcs-track" aria-label="{{lifecycle-title}}">
+      <div><strong>{{node-1}}</strong></div><span class="track-arrow" aria-hidden="true">→</span>
+      <div><strong>{{node-2}}</strong><small>{{bracket-1}}</small></div><span class="track-arrow" aria-hidden="true">→</span>
+      <div><strong>{{node-3}}</strong><small>{{bracket-2}}</small></div><span class="track-arrow" aria-hidden="true">→</span>
+      <div><strong>{{node-4}}</strong></div>
+    </div>
+    <p class="wcs-recovery-note">{{checkpoint-label}}</p>
+  </div>
+</div>

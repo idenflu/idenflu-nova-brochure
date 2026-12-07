@@ -1,0 +1,40 @@
+<div class="integration-diagram system-flow" role="group" aria-label="{{aria-label}}">
+  <div class="integration-panel integration-host">
+    <div class="integration-heading"><span class="number">EXTERNAL</span><h3>{{ext-title}}</h3></div>
+    <div class="integration-rows">
+      <div class="integration-feature"><strong>ERP</strong><small>{{erp-sub}}</small></div>
+      <div class="integration-feature"><strong>WMS</strong><small>{{wms-sub}}</small></div>
+      <div class="integration-feature"><strong>MES</strong><small>{{mes-sub}}</small></div>
+    </div>
+  </div>
+  <div class="integration-connector" aria-hidden="true"><div><i class="integration-arrow" aria-hidden="true"></i></div></div>
+  <div class="integration-panel integration-channels">
+    <div class="integration-heading"><span class="number">INTERFACES</span><h3>{{channels-title}}</h3></div>
+    <div class="integration-rows">
+      <div class="integration-feature"><div class="integration-feature-title"><strong>{{ch-1-title}}</strong><span class="integration-tag">SYNC</span></div><small>{{ch-1-sub}}</small></div>
+      <div class="integration-feature"><div class="integration-feature-title"><strong>{{ch-2-title}}</strong><span class="integration-tag">ASYNC</span></div><small>{{ch-2-sub}}</small></div>
+      <div class="integration-feature"><div class="integration-feature-title"><strong>{{ch-3-title}}</strong><span class="integration-tag">BATCH</span></div><small>{{ch-3-sub}}</small></div>
+    </div>
+  </div>
+  <div class="integration-connector" aria-hidden="true"><div><i class="integration-arrow" aria-hidden="true"></i></div></div>
+  <div class="integration-panel integration-core">
+    <div class="integration-heading"><span class="number">NOVA</span><h3>System Agent</h3><small>{{agent-title}}</small></div>
+    <div class="integration-rows">
+      <div class="integration-feature"><strong>{{sa-1-title}}</strong><small>{{sa-1-sub}}</small></div>
+      <div class="integration-feature"><strong>{{sa-2-title}}</strong><small>{{sa-2-sub}}</small></div>
+      <div class="integration-feature"><strong>{{sa-3-title}}</strong><small>{{sa-3-sub}}</small></div>
+    </div>
+  </div>
+  <div class="integration-connector integration-connector-pair">
+    <div><span>{{pipe-out}}</span><i class="integration-arrow" aria-hidden="true"></i></div>
+    <div><i class="integration-arrow integration-arrow-return" aria-hidden="true"></i><span>{{pipe-in}}</span></div>
+  </div>
+  <div class="integration-panel integration-operation">
+    <div class="integration-heading"><span class="number">CONSISTENT WORKFLOW</span><h3>NOVA Operation</h3></div>
+    <div class="integration-rows integration-numbered-rows">
+      <div class="integration-feature"><span class="number">01</span><div><strong>{{op-1-title}}</strong><small>{{op-1-sub}}</small></div></div>
+      <div class="integration-feature"><span class="number">02</span><div><strong>{{op-2-title}}</strong><small>{{op-2-sub}}</small></div></div>
+      <div class="integration-feature"><span class="number">03</span><div><strong>{{op-3-title}}</strong><small>{{op-3-sub}}</small></div></div>
+    </div>
+  </div>
+</div>
