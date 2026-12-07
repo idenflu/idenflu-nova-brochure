@@ -18,12 +18,12 @@ const webpDir = path.join(root, 'public', 'media', 'workspace');
 
 // name, screen, CSS viewport. Aspect ratios match the image slots on each slide (rendered at 2x).
 const SPECS = [
-  { name: 'waves-wide', screen: 'waves', width: 1920, height: 1011 }, // slide 11 (1.9:1)
-  { name: 'overview', screen: 'overview', width: 1440, height: 1058 }, // slide 8 (1.36:1)
-  { name: 'waves', screen: 'waves', width: 1600, height: 860 }, // slide 19 (1.86:1)
-  { name: 'alarms', screen: 'alarms', width: 1600, height: 860 }, // slide 19
-  { name: 'roles', screen: 'roles', width: 1600, height: 860 }, // slide 20
-  { name: 'schedules', screen: 'schedules', width: 1600, height: 860 }, // slide 20
+  { name: 'waves-wide', screen: 'waves', width: 1920, height: 1011 }, // integrated operations scenario
+  { name: 'overview', screen: 'overview', width: 1440, height: 1058 }, // Workspace overview
+  { name: 'waves', screen: 'waves', width: 1600, height: 860 }, // Workspace operations
+  { name: 'alarms', screen: 'alarms', width: 1600, height: 860 },
+  { name: 'roles', screen: 'roles', width: 1600, height: 860 }, // Workspace management
+  { name: 'schedules', screen: 'schedules', width: 1600, height: 860 },
 ];
 const LANGS = ['ko', 'en'];
 const SCALE = 2;

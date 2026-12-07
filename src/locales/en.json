@@ -29,6 +29,7 @@
     "overviewWorkspace": "Workspace",
     "overviewStudio": "Studio",
     "overviewReferences": "Case studies",
+    "overviewAdoption": "Adoption",
     "overviewContact": "Contact",
     "fullscreen": "Full screen",
     "fullscreenExit": "Exit full screen",
@@ -48,10 +49,11 @@
     "speakerNotesClose": "Close speaker notes",
     "speakerNotesEmpty": "No speaker notes for this slide.",
     "chapterOverview": "01 · Platform overview",
-    "chapterProducts": "02 · Products and architecture",
-    "chapterAdoption": "03 · Operations and adoption",
-    "chapterTechnical": "04 · Technical details",
-    "overviewTechnical": "Technical details"
+    "chapterExecution": "02 · NOVA WES/WCS",
+    "chapterWorkspace": "03 · NOVA Workspace",
+    "chapterStudio": "04 · NOVA Studio",
+    "chapterOperations": "05 · Operations and case studies",
+    "chapterAdoption": "06 · Adoption and delivery"
   },
   "notes": {
     "cover-title": "Introduce the customer value: connect existing systems and equipment from execution through monitoring.",

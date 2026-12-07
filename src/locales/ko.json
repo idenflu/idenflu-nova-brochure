@@ -29,6 +29,7 @@
     "overviewWorkspace": "Workspace",
     "overviewStudio": "Studio",
     "overviewReferences": "도입 사례",
+    "overviewAdoption": "도입 방식",
     "overviewContact": "문의",
     "fullscreen": "전체화면",
     "fullscreenExit": "전체화면 종료",
@@ -48,10 +49,11 @@
     "speakerNotesClose": "발표자 노트 닫기",
     "speakerNotesEmpty": "등록된 발표자 노트가 없습니다.",
     "chapterOverview": "01 · 플랫폼 소개",
-    "chapterProducts": "02 · 제품과 실행 구조",
-    "chapterAdoption": "03 · 운영 시나리오와 도입",
-    "chapterTechnical": "04 · 기술 상세",
-    "overviewTechnical": "기술 상세"
+    "chapterExecution": "02 · NOVA WES/WCS",
+    "chapterWorkspace": "03 · NOVA Workspace",
+    "chapterStudio": "04 · NOVA Studio",
+    "chapterOperations": "05 · 운영 시나리오와 구축 사례",
+    "chapterAdoption": "06 · 도입과 운영"
   },
   "notes": {
     "cover-title": "기존 시스템과 설비를 연결하고 실행부터 운영 화면까지 통합한다는 고객 가치를 소개합니다.",

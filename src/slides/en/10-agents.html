@@ -1,0 +1,49 @@
+<section data-chapter="{{ui.chapterExecution}}" class="page" aria-labelledby="agents-title" tabindex="-1" aria-roledescription="slide" hidden>
+  <!--@include partials/product-topline.html product="nova" label="WES/WCS" chapter="{{ui.overviewExecution}}"-->
+  <div class="content">
+    <div class="heading-row"><div><h2 id="agents-title">Integration scope,<br>designed per equipment role.</h2></div><p>Equipment, controller and fleet touchpoints<br>are defined with clear command, status and completion rules.</p></div>
+    <div class="equipment-agent-bar">
+      <div class="agent-bar-lead"><strong>NOVA Equipment Agent</strong><span>Standardizes commands, status mapping and recovery across device touchpoints</span></div>
+      <div class="agent-bar-pills"><span>Command translation</span><span>Status / fault mapping</span><span>Comms recovery rules</span></div>
+    </div>
+    <div class="four-col equipment-grid">
+      <div class="equipment-col">
+        <div class="equipment-drop"><span>Equip. controller · PLC</span></div>
+        <article class="equipment-card">
+          <!--@include partials/equipment-illust.svg kind="storage" confirm-label="CONFIRMED" aria-label="AS/RS storage racks with a stacker crane at the aisle end"-->
+          <h3>Storage</h3>
+          <p>Unit-load / mini-load AS/RS · Shuttle<br>Vertical carousel storage</p>
+          <small>Putaway / retrieval orders ↔ Completion</small>
+        </article>
+      </div>
+      <div class="equipment-col">
+        <div class="equipment-drop"><span>Line PLC · Fleet manager</span></div>
+        <article class="equipment-card">
+          <!--@include partials/equipment-illust.svg kind="transport" confirm-label="CONFIRMED" aria-label="Roller conveyor handing a tote to an AMR that follows its route"-->
+          <h3>Transport</h3>
+          <p>Conveyor · Vertical lift<br>AGV · AMR fleet integration</p>
+          <small>Transfer / dispatch ↔ Position &amp; status</small>
+        </article>
+      </div>
+      <div class="equipment-col">
+        <div class="equipment-drop"><span>Sorter controller · PLC</span></div>
+        <article class="equipment-card">
+          <!--@include partials/equipment-illust.svg kind="sorting" confirm-label="CONFIRMED" aria-label="Cross-belt sorter diverting parcels into destination chutes"-->
+          <h3>Sorting</h3>
+          <p>Cross-belt sorter<br>Tilt-tray sorter</p>
+          <small>Sort destination orders ↔ Chute results</small>
+        </article>
+      </div>
+      <div class="equipment-col">
+        <div class="equipment-drop"><span>Indicator gateway</span></div>
+        <article class="equipment-card">
+          <!--@include partials/equipment-illust.svg kind="picking" confirm-label="CONFIRMED" aria-label="Shelf indicators lit with quantities and an operator confirmation"-->
+          <h3>Picking · Assortment</h3>
+          <p>DPS · Digital picking<br>DAS · Digital assorting</p>
+          <small>Indicator display ↔ Operator confirmation</small>
+        </article>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footer-page"></span></footer>
+</section>
