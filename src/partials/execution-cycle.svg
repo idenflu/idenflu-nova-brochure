@@ -1,0 +1,48 @@
+<svg class="divider-art" viewBox="0 46 630 218" role="img" aria-label="{{description}}" xmlns="http://www.w3.org/2000/svg">
+  <!-- Orders travel above the platforms. The lower rail carries results back through WCS. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 137h97m116 0h100" stroke="#477db7" stroke-width="3"/>
+    <path d="m201 131 7 6-7 6m205-12 7 6-7 6" stroke="#2863bc" stroke-width="3"/>
+    <path d="M525 174v27q0 11-11 11H342q-11 0-11-11v-26M299 175v26q0 11-11 11H116q-11 0-11-11v-25" stroke="#7693b1" stroke-width="2.2"/>
+    <path d="m411 207-6 5 6 5m-85-35 5-6 5 6m-127 25-6 5 6 5m-109-35 5-6 5 6" stroke="#567ba0" stroke-width="2.2"/>
+  </g>
+
+  <!-- WES: a prioritized stack of work orders. -->
+  <g transform="translate(105 143)" stroke-linejoin="round">
+    <path d="m-74 0 74-29L74 0v9L0 39-74 9Z" fill="#cbdced" stroke="#8ca6c2"/>
+    <path d="m-74 0 74-29L74 0 0 30Z" fill="#edf4fb" stroke="#9bb4d0"/>
+    <g stroke="#6386ad" stroke-width="1.7">
+      <path d="m-53-15 63-27 43 18-64 28Z" fill="#b6cce5"/>
+      <path d="m-53-23 63-27 43 18-64 28Z" fill="#d4e4f4"/>
+      <path d="m-53-32 63-27 43 18-64 28Z" fill="#fff"/>
+    </g>
+    <path d="m-35-33 11-5 8 3-11 5Z" fill="#5487c2"/>
+    <path d="m-16-42 23-10m-47 25 42-18m-31 22 32-14" fill="none" stroke="#799cbd" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- WCS: a controller translates one task into equipment commands. -->
+  <g transform="translate(315 143)" stroke-linejoin="round">
+    <path d="m-74 0 74-29L74 0v9L0 39-74 9Z" fill="#bed5f0" stroke="#779bc4"/>
+    <path d="m-74 0 74-29L74 0 0 30Z" fill="#deebfa" stroke="#89a9cb"/>
+    <path d="m-50-28 59-24 41 16v27L-9 16-50-1Z" fill="#95b5da" stroke="#5e82aa" stroke-width="1.6"/>
+    <path d="m-50-28 59-24 41 16-59 25Z" fill="#f0f6ff" stroke="#5e82aa" stroke-width="1.6"/>
+    <path d="m-9-11 59-25v27L-9 16Z" fill="#abc8e8" stroke="#5e82aa" stroke-width="1.6"/>
+    <path d="m-20-29 24-10 15 6-24 10Z" fill="#597faa"/>
+    <path d="m-42-18 6 2v6l-6-2Zm10 4 6 2v6l-6-2Z" fill="#426a95"/>
+    <path d="m4-6 9-4v7l-9 4Zm15-6 9-4v7l-9 4Zm15-6 9-4v7l-9 4Z" fill="#eaf2fb" stroke="#6486ad" stroke-width="1.2"/>
+  </g>
+
+  <!-- Equipment: a tote on a roller conveyor. -->
+  <g transform="translate(525 143)" stroke-linejoin="round">
+    <path d="m-74 0 74-29L74 0v9L0 39-74 9Z" fill="#d3dfeb" stroke="#91a8c0"/>
+    <path d="m-74 0 74-29L74 0 0 30Z" fill="#eef4f9" stroke="#a0b5cb"/>
+    <path d="m-54-16 73-31 39 16v9L-15 9-54-7Z" fill="#abc0d4" stroke="#708ba6" stroke-width="1.6"/>
+    <path d="m-54-16 73-31 39 16-73 31Z" fill="#dce7f1" stroke="#708ba6" stroke-width="1.6"/>
+    <path d="m-45-20 39 16m-29-20L4-8m-29-20 39 16m-29-20 39 16m-29-20 39 16m-29-20 39 16m-29-20 39 16" fill="none" stroke="#95acc2" stroke-width="2"/>
+    <path d="m-31-40 30-13 23 10v20l-30 13-23-10Z" fill="#c0d5ec" stroke="#6585a8" stroke-width="1.5"/>
+    <path d="m-31-40 30-13 23 10-30 13Z" fill="#f4f8fc" stroke="#6585a8" stroke-width="1.5"/>
+    <path d="m-8-30 30-13v20l-30 13Z" fill="#9ebfe1" stroke="#6585a8" stroke-width="1.5"/>
+    <path d="m-22-44 22 10 7-3-22-10Z" fill="#779abe"/>
+  </g>
+  <text x="315" y="247" class="divider-art-label" text-anchor="middle">{{feedback}}</text>
+</svg>

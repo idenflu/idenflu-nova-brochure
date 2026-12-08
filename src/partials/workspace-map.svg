@@ -1,0 +1,50 @@
+<svg class="divider-art" viewBox="0 14 630 228" role="img" aria-label="{{description}}" xmlns="http://www.w3.org/2000/svg">
+  <!-- One operations team uses three related sets of information. -->
+  <g fill="none" stroke="#9db5cf" stroke-width="2" stroke-linejoin="round">
+    <path d="M315 83v58M315 107H117q-12 0-12 12v21m210-33h198q12 0 12 12v21"/>
+    <circle cx="315" cy="107" r="4" fill="#fff"/>
+  </g>
+  <rect x="199" y="34" width="232" height="51" rx="25.5" fill="#ecf3fb" stroke="#afc7e1"/>
+  <g transform="translate(218 45)" fill="none" stroke="#527ca8" stroke-width="1.9" stroke-linecap="round">
+    <circle cx="10" cy="8" r="4.4"/><path d="M2 23v-3a8 8 0 0 1 16 0v3m1-17a4 4 0 0 1 0 8m2 3q6 1 6 7"/>
+  </g>
+  <text x="332" y="66" text-anchor="middle" class="divider-art-label">{{team}}</text>
+
+  <!-- Work volume and progress. -->
+  <g transform="translate(105 183)" stroke-linejoin="round">
+    <path d="m-59 40 70 7 49-9-70-6Z" fill="#e4edf6"/>
+    <rect x="-46" y="-34" width="82" height="70" rx="5" fill="#dce8f5" stroke="#9bb3cc" transform="rotate(-8)"/>
+    <rect x="-39" y="-39" width="84" height="73" rx="5" fill="#fff" stroke="#6f8fae" stroke-width="1.8"/>
+    <path d="M-28-24H11" stroke="#6c8fb4" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#d9e5f1">
+      <rect x="-28" y="-13" width="59" height="6" rx="3"/><rect x="-28" y="0" width="59" height="6" rx="3"/><rect x="-28" y="13" width="59" height="6" rx="3"/>
+    </g>
+    <g fill="#648dbb">
+      <rect x="-28" y="-13" width="47" height="6" rx="3"/><rect x="-28" y="0" width="33" height="6" rx="3"/><rect x="-28" y="13" width="19" height="6" rx="3"/>
+    </g>
+  </g>
+
+  <!-- A wave and its related equipment alarm retain their own identifiers. -->
+  <g transform="translate(315 183)" stroke-linejoin="round">
+    <path d="m-67 40 81 7 52-9-80-6Z" fill="#e4edf6"/>
+    <rect x="-67" y="-40" width="92" height="43" rx="6" fill="#fff" stroke="#7796b5" stroke-width="1.8"/>
+    <text x="-21" y="-13" text-anchor="middle" class="divider-art-id">W-1042</text>
+    <path d="M-34 4v14q0 6 6 6h19" fill="none" stroke="#759aba" stroke-width="2"/>
+    <rect x="-10" y="4" width="79" height="37" rx="6" fill="#fff7e9" stroke="#c59a5f" stroke-width="1.6"/>
+    <path d="m-2 30 8-16 8 16Z" fill="#f5d19c" stroke="#a87835" stroke-width="1.2"/>
+    <path d="M6 20v4m0 2v1" stroke="#825a24" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="39" y="28" text-anchor="middle" class="divider-art-id">CV-14</text>
+  </g>
+
+  <!-- Scheduled work and role-based access. -->
+  <g transform="translate(525 183)" stroke-linejoin="round">
+    <path d="m-60 40 72 7 50-9-72-6Z" fill="#e4edf6"/>
+    <rect x="-48" y="-36" width="77" height="68" rx="6" fill="#fff" stroke="#7894b1" stroke-width="1.8"/>
+    <path d="M-48-19h77" stroke="#7894b1" stroke-width="2"/>
+    <path d="M-32-42v13m44-13v13" stroke="#597fa8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-36-7h9m7 0h9m7 0h9M-36 5h9m7 0h9m-25 12h9" stroke="#a5bcd3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M13 4v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#6086b0" stroke-width="4"/>
+    <rect x="7" y="2" width="36" height="31" rx="5" fill="#c4d9ee" stroke="#6388ae" stroke-width="1.8"/>
+    <path d="M25 13v9" stroke="#547698" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

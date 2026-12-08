@@ -6,10 +6,16 @@
       <h2 id="execution-intro-title">NOVA WES/WCS</h2>
       <p class="divider-summary">Turn requests into tasks, send instructions to equipment, and track the results.</p>
     </div>
-    <div class="divider-diagram" role="img" aria-label="WES turns requests into tasks. WCS sends instructions to equipment and controllers and receives the results.">
-      <div><strong>WES</strong><span class="divider-flow"><b>Request</b><i aria-hidden="true">→</i><b>Task</b></span></div>
-      <div><strong>WCS</strong><span class="divider-flow"><b>Instruction</b><i aria-hidden="true">↔</i><b>Equipment / controller</b></span></div>
-    </div>
+    <figure class="divider-graphic">
+      <!--@include partials/execution-cycle.svg description="Tasks move from WES through WCS to equipment. Equipment status and execution results return through WCS to WES." feedback="Status and execution results"-->
+      <figcaption>
+        <dl class="divider-key">
+          <div><dt>WES</dt><dd>Create and sequence tasks</dd></div>
+          <div><dt>WCS</dt><dd>Translate equipment commands</dd></div>
+          <div><dt>Equipment</dt><dd>Receive and execute commands</dd></div>
+        </dl>
+      </figcaption>
+    </figure>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>
