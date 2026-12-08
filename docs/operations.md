@@ -1,6 +1,6 @@
 # 통합 운영 시나리오
 
-## 20. 출고 지연 인지부터 대응까지
+## 23. 출고 지연 인지부터 대응까지
 
 출고 웨이브 W-1042가 지연되고 설비 알람이 발생한 상황을 예로 들어, 작업·설비 정보를 연결하여 Workspace·WES·WCS·Studio와 운영자의 확인 및 대응 흐름을 설명한다.
 
@@ -16,4 +16,4 @@
 
 이 시나리오는 예시 데이터로 구성되었다.
 
-[반영 슬라이드](../src/slides/ko/20-architecture.html) · [Workspace 예시 화면](../public/media/workspace/waves-wide-ko.webp) · [Studio 시연 화면](../public/media/studio/alarm-layout.webp)
+[반영 슬라이드](../src/slides/ko/23-architecture.html) · [Workspace 예시 화면](../public/media/workspace/waves-wide-ko.webp) · [Studio 시연 화면](../public/media/studio/alarm-layout.webp)
