@@ -1,6 +1,37 @@
 <section data-chapter="{{ui.chapterExecution}}" class="page" aria-labelledby="wes-title" tabindex="-1" aria-roledescription="slide" hidden>
   <!--@include partials/product-topline.html product="nova" label="WES/WCS" chapter="{{ui.overviewExecution}}"-->
-  <div class="content"><div class="heading-row"><div><h2 id="wes-title">From business priorities<br>to execution sequence.</h2></div><p>Operation sets business goals and priorities;<br>Orchestration adjusts execution order and flow.</p></div>
-    <div class="detail-split wes-detail"><article class="detail-panel"><div class="panel-header"><h3>Business decisions</h3><span>Operation</span></div><ol class="detail-list"><li><span class="number">01</span><div><strong>Request validation · Task creation</strong><p>Validates external requests and turns them into trackable execution units.</p></div></li><li><span class="number">02</span><div><strong>Cutoffs · Business priorities</strong><p>Applies site processing goals and completion criteria to tasks.</p></div></li><li><span class="number">03</span><div><strong>Completion decision</strong><p>Checks execution results against business conditions to confirm completion.</p></div></li></ol></article><article class="detail-panel"><div class="panel-header"><h3>Execution coordination</h3><span>Orchestration</span></div><ol class="detail-list"><li><span class="number">01</span><div><strong>Sequence · Resources · Task routes</strong><p>Adjusts what runs next based on business conditions and site status.</p></div></li><li><span class="number">02</span><div><strong>Bottleneck and exception assessment</strong><p>Links waits, delays and equipment status to the tasks they affect.</p></div></li><li><span class="number">03</span><div><strong>Site rules and approval criteria</strong><p>Applies permitted adjustment ranges and operator approval rules.</p></div></li></ol></article></div><div class="sequence-band"><strong>Validate request</strong><span>→</span><strong>Build tasks</strong><span>→</span><strong>Sequence execution</strong><span>→</span><strong>Dispatch to equipment</strong><span>→</span><strong>Report results</strong></div></div>
+  <div class="content">
+    <div class="heading-row">
+      <h2 id="wes-title">Shipping cutoffs and line availability<br> determine which task runs next.</h2>
+      <p><strong>Outbound example</strong><br>Two tasks are waiting for the same line. Only one can enter now.</p>
+    </div>
+    <div class="wes-case">
+      <article class="wes-decision">
+        <span class="kicker">WES Operation</span>
+        <h3>Create a task for each request.</h3>
+        <p>Operation validates each request and records its cutoff and completion criteria. Both tasks are complete when the load reaches the shipping area.</p>
+        <table class="wes-cutoffs">
+          <thead><tr><th scope="col">Arrival order</th><th scope="col">Outbound task</th><th scope="col">Cutoff</th></tr></thead>
+          <tbody>
+            <tr><td>First</td><th scope="row">Task A</th><td>17:00</td></tr>
+            <tr><td>Second</td><th scope="row">Task B</th><td><strong>16:00</strong></td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="wes-decision">
+        <span class="kicker">WES Orchestration</span>
+        <h3>Choose Task B for the next slot.</h3>
+        <p>Both tasks can enter the line. This site gives priority to the earlier cutoff, so B moves ahead of A even though it arrived second.</p>
+        <ol class="wes-queue" aria-label="Line entry order">
+          <li><span>Next on the line</span><strong>Task B</strong></li>
+          <li><span>Waiting</span><strong>Task A</strong></li>
+        </ol>
+      </article>
+    </div>
+    <dl class="wes-handoff">
+      <div><dt>WES → WCS</dt><dd>WES sends Task B and its destination, the shipping area. WCS translates the instruction into equipment commands.</dd></div>
+      <div><dt>WCS → WES</dt><dd>WCS reports the equipment result. WES confirms that the load reached the shipping area before marking B complete.</dd></div>
+    </dl>
+  </div>
   <footer class="footer"><span class="footer-page"></span></footer>
 </section>
