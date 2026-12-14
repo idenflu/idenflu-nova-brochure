@@ -6,7 +6,7 @@
 
 1. [NOVA 소개](../src/slides/ko/01-cover.html)
 2. [출고 지연 상황](../src/slides/ko/02-challenge.html)
-3. [출고 라인 SWOT 분석](../src/slides/ko/03-swot.html)
+3. [NOVA를 선택하는 네 가지 이유](../src/slides/ko/03-why-nova.html)
 4. [도입 전후 운영 비교](../src/slides/ko/04-advantages.html)
 5. [운영 성숙도와 우선 목표](../src/slides/ko/05-maturity.html)
 

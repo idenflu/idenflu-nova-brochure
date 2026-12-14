@@ -738,26 +738,39 @@ button { font: inherit; }
 
 
 /* Customer-facing narrative: business value, evidence, and routes to technical detail. */
-/* Keep the SWOT quadrants on the same axes at every screen size. */
-.swot-matrix { --row-label: 116px; --axis: 2px solid #aabbd1; flex: 1; margin: 22px 0 8px; padding-inline-end: var(--row-label); }
-.swot-matrix table { width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
-.swot-matrix thead td { width: var(--row-label); }
-.swot-matrix th { padding: 0; color: var(--muted); font-size: 18px; font-weight: 600; }
-.swot-matrix thead th { height: 52px; }
-.swot-matrix thead span { margin-right: 4px; font-size: 22px; vertical-align: -1px; }
-.swot-matrix tbody td { padding: 18px 10px; }
-.swot-matrix tbody td + td { border-inline-start: var(--axis); }
-.swot-matrix tbody tr + tr td { border-top: var(--axis); }
-.swot-s { --tone: #245baf; }
-.swot-w { --tone: #a1550b; }
-.swot-o { --tone: #116f68; }
-.swot-t { --tone: #aa4046; }
-.swot-matrix h3 { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--tone); font-size: 26px; }
-.swot-matrix h3 span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tone); color: white; font-size: 21px; font-weight: 650; letter-spacing: 0; }
-.swot-matrix ul { margin-top: 12px; padding: 0; list-style: none; font-size: 21px; line-height: 1.65; text-wrap: balance; }
-.swot-matrix + .message-band { justify-content: center; gap: 28px; }
-.swot-matrix + .message-band strong { color: var(--accent-ink); }
-.swot-matrix + .message-band span { font-size: 17px; color: var(--ink); }
+/* The map shows qualitative solution types. Both axes start at the lower left. */
+.why-nova { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 72px; flex: 1; margin: 30px 0 8px; }
+.position-map { display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: center; gap: 14px; margin: 0 8px; }
+.position-map > span { font-size: 17px; font-weight: 600; color: #435774; }
+.position-map > span:first-child { grid-column: 1 / -1; }
+.position-map figcaption { grid-area: 3 / 1; color: var(--muted); font-size: 14px; }
+.position-plot {
+  --axis: 2px solid #8194ae;
+  position: relative;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  border-left: var(--axis);
+  border-bottom: var(--axis);
+}
+.position-plot::before, .position-plot::after { content: ""; position: absolute; width: 10px; height: 10px; border-top: var(--axis); border-right: var(--axis); }
+.position-plot::before { top: 2px; left: -7px; transform: rotate(-45deg); }
+.position-plot::after { right: 3px; bottom: -7px; transform: rotate(45deg); }
+.position-plot > * { display: grid; grid-template-rows: 22px 42px; place-content: center; place-items: center; gap: 14px; padding: 12px; color: var(--muted); font-size: 20px; font-weight: 500; line-height: 1.35; text-align: center; text-wrap: balance; }
+.position-plot > :nth-child(odd) { border-right: 1px dashed #b9c8da; }
+.position-plot > :nth-child(n+3) { border-top: 1px dashed #b9c8da; }
+.position-plot > *::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #8294ac; box-shadow: 0 0 0 6px #edf1f6; }
+.position-plot strong { color: #205ab3; background: #edf4ff; font-size: 32px; font-weight: 700; letter-spacing: .04em; }
+.position-plot strong::before { width: 22px; height: 22px; background: var(--accent-ink); box-shadow: 0 0 0 7px #c1d9ff, 0 0 0 14px #dbe9ff; }
+.nova-strengths { display: grid; grid-template-rows: repeat(4, 1fr); margin: 0; }
+.nova-strengths > div { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding-left: 62px; }
+.nova-strengths > div + div { border-top: 1px solid var(--line); }
+.nova-strengths dt { font-size: 23px; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
+.nova-strengths dd { margin: 0; font-size: 17px; color: #485b74; line-height: 1.5; text-wrap: pretty; }
+.nova-strengths .icon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nova-strengths .icon :is(rect, circle) { fill: #e7f0ff; }
+.why-nova + .message-band { justify-content: center; color: #214c86; background: #eef4fc; text-align: center; }
 
 .strategy-note { display: flex; align-items: center; gap: 28px; margin-top: 22px; padding: 20px 26px; color: white; background: var(--ink); }
 .strategy-note strong { flex: none; color: var(--accent); font-weight: 600; font-size: 18px; }
@@ -898,14 +911,21 @@ button.scenario-step:hover { background: #eaf1fd; border-color: #93b0d8; }
 :lang(en) .case-body h3 { font-size: 19px; min-height: 26px; }
 :lang(en) .scenario-step strong { font-size: 16px; }
 @media screen and (max-width: 900px) {
-  .swot-matrix { --row-label: 84px; flex: none; padding: 0; margin: 18px 0 0; }
-  .swot-matrix th { font-size: 15px; }
-  .swot-matrix tbody td { vertical-align: top; }
-  .swot-matrix h3 { font-size: 20px; }
-  .swot-matrix h3 span { width: 30px; height: 30px; font-size: 17px; }
-  .swot-matrix ul { font-size: 17px; }
-  .swot-matrix + .message-band { padding: 16px 18px; gap: 5px; }
-  .swot-matrix + .message-band span { font-size: 15px; }
+  .why-nova { flex: none; grid-template-columns: 1fr; gap: 24px; margin: 22px 0 0; }
+  #why-nova-title { text-wrap: balance; }
+  .position-map { margin-inline: 6px; gap: 10px; }
+  .position-map > span { font-size: 15px; }
+  .position-map figcaption { font-size: 13px; }
+  .position-plot { min-height: clamp(226px, 50vw, 340px); }
+  .position-plot > * { font-size: 17px; }
+  .position-plot strong { font-size: 25px; }
+  .nova-strengths { grid-template: auto auto / 1fr 1fr; column-gap: 26px; }
+  .nova-strengths > div { padding: 16px 0 16px 46px; gap: 4px; border-top: 1px solid var(--line); }
+  .nova-strengths .icon { width: 30px; height: 30px; }
+  .nova-strengths dt { font-size: 19px; }
+  .nova-strengths dd { font-size: 15px; }
+  .why-nova + .message-band { margin-top: 8px; padding: 14px; text-wrap: balance; }
+  .why-nova + .message-band strong { font-size: 16px; }
   .strategy-note { flex-direction: column; align-items: start; gap: 6px; padding: 18px; }
   .strategy-note p { padding: 0; border: 0; }
   .benefit-flow { flex: none; grid-template-rows: none; gap: 18px; margin-top: 20px; border-bottom: 0; }
@@ -966,17 +986,11 @@ button.scenario-step:hover { background: #eaf1fd; border-color: #93b0d8; }
   .closing-extra { align-items: flex-start; }
 }
 @media screen and (max-width: 550px) {
-  .swot-matrix { --row-label: 28px; --axis: 1px solid #aabbd1; }
-  .swot-matrix th { font-size: 13px; }
-  .swot-matrix thead th { height: 38px; }
-  .swot-matrix thead span { margin-right: 1px; font-size: 16px; }
-  .swot-matrix tbody th span { display: block; writing-mode: vertical-rl; }
-  .swot-matrix:lang(en) tbody th span { transform: rotate(180deg); }
-  .swot-matrix tbody td { padding: 18px 4px; }
-  .swot-matrix h3 { gap: 5px; font-size: 16px; }
-  .swot-matrix h3 span { width: 22px; height: 22px; font-size: 14px; }
-  .swot-matrix ul { margin-top: 9px; font-size: 14px; line-height: 1.45; }
-  .swot-matrix li + li { margin-top: 5px; }
+  .position-plot > * { grid-template-rows: 16px 38px; padding: 8px; font-size: 14px; gap: 10px; }
+  .position-plot > *::before { width: 10px; height: 10px; box-shadow: 0 0 0 4px #edf1f6; }
+  .position-plot strong::before { width: 16px; height: 16px; box-shadow: 0 0 0 5px #c1d9ff, 0 0 0 10px #dbe9ff; }
+  .position-map figcaption { font-size: 12px; }
+  .nova-strengths { grid-template-columns: 1fr; }
   .divider-graphic { padding-top: 8px; }
   .divider-art-label { font-size: 24px; }
   .divider-art-id { font-size: 18px; }
