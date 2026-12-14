@@ -1,0 +1,22 @@
+<section data-chapter="{{ui.chapterOverview}}" class="page" aria-labelledby="maturity-title" tabindex="-1" aria-roledescription="slide" hidden>
+  <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>Operational maturity</span></header>
+  <div class="content">
+    <div class="heading-row">
+      <h2 id="maturity-title">Five levels of operational maturity</h2>
+      <p>Use IDENFLU’s five-level model to discuss where each process stands and what to improve next.</p>
+    </div>
+    <!--@include partials/maturity-steps.html
+      manual="Manual tracking" manual-detail="Operators record and share the status of each task."
+      partial="Partial automation" partial-detail="Machines handle individual steps. Operators reconcile results between steps."
+      execution="Integrated execution" execution-detail="WES and WCS sequence work by cutoff and line status, then verify completion."
+      visibility="Unified monitoring" visibility-detail="Operators use task delays and alarm locations to narrow down where to investigate."
+      future-label="Future concept" future="Intelligent optimization" future-detail="Bottleneck prediction and autonomous resequencing are outside NOVA’s current scope."
+    -->
+    <div class="strategy-note">
+      <strong>Outbound line 1 · Level 2 → 3</strong>
+      <p>Apply the cutoff rule to existing automation and close each task when the load reaches the shipping area.</p>
+    </div>
+    <p class="note maturity-note">The rollout order depends on the site. Monitoring can come first if the existing systems provide the required data.</p>
+  </div>
+  <footer class="footer"><span class="footer-page"></span></footer>
+</section>

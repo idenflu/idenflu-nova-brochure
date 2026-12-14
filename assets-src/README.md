@@ -23,7 +23,7 @@
 
 ## studio/ — NOVA Studio 화면 캡처
 
-18·19·23장은 원본 캡처 위에 [공통 화면](../src/partials/studio-screen.html)을 겹쳐 국문·영문 패널과 예시 알람을 표시합니다. 문구는 `src/locales/{ko,en}.json`의 `studioDemo`에서 관리합니다. 캡처 구도가 바뀌면 `src/styles.css`의 패널 위치를 조정하고 확대 화면과 PDF까지 확인하세요.
+20·21·25장은 원본 캡처 위에 [공통 화면](../src/partials/studio-screen.html)을 겹쳐 국문·영문 패널과 예시 알람을 표시합니다. 문구는 `src/locales/{ko,en}.json`의 `studioDemo`에서 관리합니다. 캡처 구도가 바뀌면 `src/styles.css`의 패널 위치를 조정하고 확대 화면과 PDF까지 확인하세요.
 
 | 파일 | 내용 |
 | --- | --- |
