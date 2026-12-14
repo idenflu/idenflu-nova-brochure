@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { briefSlides } from './brief.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
@@ -90,6 +91,7 @@ for (const locale of locales) {
     if (labelledBy) {
       if (seenIds.has(labelledBy)) fail(`${where}: duplicate slide id "${labelledBy}"`);
       seenIds.add(labelledBy);
+      if (!locale.notes?.[labelledBy]?.trim()) fail(`${where}: missing speaker notes for "${labelledBy}"`);
     }
 
     // Theme parity across locales.
@@ -129,6 +131,35 @@ for (const locale of locales) {
   for (const target of overviewTargets) {
     if (!seenIds.has(target)) fail(`slides/${locale.lang}: missing overview shortcut target "${target}"`);
   }
+  for (const id of Object.keys(locale.notes || {})) {
+    if (!seenIds.has(id)) fail(`locales/${locale.lang}.json: speaker notes for unknown slide "${id}"`);
+  }
+}
+
+// 4. Check the brief, local Markdown links, slide references and heading anchors.
+try { briefSlides(baseSlides); } catch (error) { fail(error.message); }
+const docs = path.join(root, 'docs');
+const referenced = new Set();
+for (const file of fs.readdirSync(docs).filter(name => name.endsWith('.md'))) {
+  const markdown = read(path.join(docs, file));
+  for (const [, label, href] of markdown.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+    if (/^[a-z]+:/i.test(href)) continue;
+    const [target, anchor] = href.split('#');
+    const dest = path.resolve(docs, target || file);
+    if (!fs.existsSync(dest)) {
+      fail(`docs/${file}: broken link "${href}"`);
+      continue;
+    }
+    if (label === '반영 슬라이드') referenced.add(path.relative(path.join(src, 'slides', defaultLocale.lang), dest));
+    if (anchor && dest.endsWith('.md')) {
+      const headings = [...read(dest).matchAll(/^#{1,6} (.+)$/gm)]
+        .map(([, heading]) => heading.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replaceAll(' ', '-'));
+      if (!headings.includes(anchor)) fail(`docs/${file}: missing heading "${href}"`);
+    }
+  }
+}
+for (const file of baseSlides) {
+  if (!referenced.has(file)) fail(`docs: missing slide reference for "${file}"`);
 }
 
 if (errors.length) {

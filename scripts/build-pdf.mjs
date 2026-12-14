@@ -33,7 +33,7 @@ if (!chrome) {
 
 execFileSync(
   process.execPath,
-  [path.join(root, 'scripts', 'build.mjs'), '--with-pdf', ...forwardArgs],
+  [path.join(root, 'scripts', 'build.mjs'), '--with-pdf', '--with-brief', ...forwardArgs],
   { stdio: 'inherit' },
 );
 
@@ -42,9 +42,7 @@ const locales = fs.readdirSync(path.join(src, 'locales'))
   .map(file => JSON.parse(fs.readFileSync(path.join(src, 'locales', file), 'utf8')))
   .sort((a, b) => a.output.split('/').length - b.output.split('/').length || a.lang.localeCompare(b.lang));
 
-for (const locale of locales) {
-  const htmlFile = path.join(dist, locale.output);
-  const pdfName = `nova-brochure-${locale.lang}.pdf`;
+function printPdf(htmlFile, pdfName) {
   const pdfFile = path.join(dist, pdfName);
   const url = pathToFileURL(htmlFile).href;
 
@@ -60,4 +58,15 @@ for (const locale of locales) {
 
   const sizeKb = Math.round(fs.statSync(pdfFile).size / 1024);
   console.log(`generated dist/${pdfName} (${sizeKb} KB)`);
+}
+
+for (const locale of locales) {
+  const htmlFile = path.join(dist, locale.output);
+  const briefFile = path.join(path.dirname(htmlFile), 'brief.html');
+  try {
+    printPdf(htmlFile, `nova-brochure-${locale.lang}.pdf`);
+    printPdf(briefFile, `nova-brief-${locale.lang}.pdf`);
+  } finally {
+    fs.unlinkSync(briefFile);
+  }
 }

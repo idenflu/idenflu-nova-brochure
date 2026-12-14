@@ -1,0 +1,43 @@
+<div class="studio-screen studio-{{view}}">
+  <img src="{{src}}" width="{{width}}" height="{{height}}" alt="{{alt}}">
+  <div class="studio-hud" aria-hidden="true">
+    <div class="hud-site">
+      <strong>NOVA Studio</strong>
+      <b>{{studioDemo.site}}</b>
+      <span>{{studioDemo.status}} · {{studioDemo.sample}}</span>
+    </div>
+    <div class="hud-kpis">
+      <div>{{studioDemo.utilization}}<b>98.3<span>%</span></b></div>
+      <div>{{studioDemo.throughput}}<b>18.4k <span>box/h</span></b></div>
+      <div>SLA<b>97.8<span>%</span></b></div>
+    </div>
+    <div class="hud-waves">
+      <strong>{{studioDemo.progress}}</strong>
+      <div>W-1042<i style="--progress:65%"></i>65%</div>
+      <div>{{studioDemo.standard}}<i style="--progress:61%"></i>61%</div>
+      <div>{{studioDemo.returns}}<i style="--progress:37%"></i>37%</div>
+    </div>
+    <div class="hud-alarms">
+      <strong>{{studioDemo.alarms}}</strong>
+      <div class="hud-selected">
+        <time>13:08</time><b>{{studioDemo.critical}}</b>
+        <strong>{{studioDemo.drive}}</strong>
+        {{studioDemo.fault}}<br>ERR:CNV:0253 · P0-L0-U48
+      </div>
+      <div class="hud-secondary"><time>13:09</time><b>{{studioDemo.warning}}</b>
+        <strong>CV-14 · {{studioDemo.jam}}</strong>ERR:CNV:0311
+      </div>
+      <div class="hud-other hud-motor"><b>{{studioDemo.critical}}</b>
+        <strong>{{studioDemo.conveyor}} 6 · {{studioDemo.fault}}</strong>ERR:CNV:4832
+      </div>
+      <div class="hud-other"><b>{{studioDemo.warning}}</b>
+        <strong>{{studioDemo.conveyor}} 7 · {{studioDemo.queue}}</strong>ERR:CNV:3939
+      </div>
+      <span>{{studioDemo.view}} ›</span>
+    </div>
+    <div class="hud-pin hud-drive" data-zoom-focus><b>{{studioDemo.drive}}</b>ERR:CNV:0253<br>{{studioDemo.line}} · P0-L0-U48</div>
+    <div class="hud-pin hud-other hud-motor"><b>{{studioDemo.conveyor}} 6</b>{{studioDemo.fault}}<br>ERR:CNV:4832</div>
+    <div class="hud-pin hud-other hud-queue"><b>{{studioDemo.conveyor}} 7</b>{{studioDemo.queue}}<br>ERR:CNV:3939</div>
+    <div class="hud-tools hud-other">{{studioDemo.tools}}</div>
+  </div>
+</div>

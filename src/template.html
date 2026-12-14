@@ -55,8 +55,12 @@
   <div class="overview-scroll"><div id="overview-grid" class="overview-grid"></div><p id="overview-empty" class="overview-empty" hidden>{{ui.overviewSearchEmpty}}</p></div>
 </dialog>
 <dialog id="image-lightbox" class="lightbox-dialog" aria-label="{{ui.zoomImage}}">
-  <div class="lightbox-bar"><p id="lightbox-caption"></p><button id="close-lightbox" class="overview-close" type="button" aria-label="{{ui.closeLightbox}}">×</button></div>
-  <div class="lightbox-stage"><img id="lightbox-image" alt=""></div>
+  <div class="lightbox-bar">
+    <p id="lightbox-caption"></p>
+    <button id="toggle-zoom" type="button" aria-controls="lightbox-stage">{{ui.zoomImage}}</button>
+    <button id="close-lightbox" class="overview-close" type="button" aria-label="{{ui.closeLightbox}}">×</button>
+  </div>
+  <div id="lightbox-stage" class="lightbox-stage" role="region" aria-labelledby="lightbox-caption" tabindex="0"></div>
 </dialog>
 <aside id="speaker-notes" class="speaker-notes" aria-label="{{ui.speakerNotes}}" hidden>
   <div class="speaker-notes-header"><strong>{{ui.speakerNotes}}</strong><span id="speaker-notes-meta"></span><button id="close-notes" type="button" aria-label="{{ui.speakerNotesClose}}">×</button></div>

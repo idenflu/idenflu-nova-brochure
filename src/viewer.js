@@ -14,7 +14,8 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
   const copyLinkButton = document.getElementById('copy-slide-link');
   const printButton = document.getElementById('print-deck');
   const lightbox = document.getElementById('image-lightbox');
-  const lightboxImage = document.getElementById('lightbox-image');
+  const lightboxStage = document.getElementById('lightbox-stage');
+  const zoomButton = document.getElementById('toggle-zoom');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const speakerNotes = document.getElementById('speaker-notes');
   const speakerNotesMeta = document.getElementById('speaker-notes-meta');
@@ -129,6 +130,16 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
   let lastChapter = null;
   const overviewChapters = [];
   const searchCorpus = [];
+  // Hidden slides still need to be searchable. Skip the unused Studio panel variants.
+  function searchableText(node) {
+    if (node.nodeType === Node.TEXT_NODE) return node.data;
+    if (!(node instanceof Element) || node.hidden) return '';
+    if (node instanceof HTMLImageElement) return node.alt;
+    if (node instanceof SVGElement) return node.textContent;
+    if (node.matches('.studio-hud *') && getComputedStyle(node).display === 'none') return '';
+    return Array.from(node.childNodes, searchableText).join(' ');
+  }
+
   const overviewItems = slides.map((slide, index) => {
     const chapter = slideChapter(slide);
     if (chapter && chapter !== lastChapter) {
@@ -141,8 +152,9 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
     }
     if (overviewChapters.length) overviewChapters[overviewChapters.length - 1].indices.push(index);
     const titleText = slideTitle(slide);
-    const bodyText = slide.querySelector('.content, .hero, .closing-layout')?.textContent || slide.textContent;
-    searchCorpus.push(`${String(index + 1).padStart(2, '0')} ${chapter} ${titleText} ${bodyText}`.replace(/\s+/g, ' ').toLowerCase());
+    const bodyText = searchableText(slide.querySelector('.content, .hero, .closing-layout') || slide);
+    searchCorpus.push([String(index + 1).padStart(2, '0'), chapter, titleText, bodyText]
+      .join(' ').replace(/\s+/g, ' ').toLowerCase());
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'overview-item';
@@ -206,11 +218,7 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
       ['tabindex', 'aria-labelledby', 'aria-roledescription'].forEach(name => copy.removeAttribute(name));
       copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
       copy.querySelectorAll('.mobile-next').forEach(element => element.remove());
-      copy.querySelectorAll('img[tabindex]').forEach(img => {
-        img.removeAttribute('tabindex');
-        img.removeAttribute('role');
-        img.removeAttribute('title');
-      });
+      copy.querySelectorAll('img[tabindex]').forEach(resetImageControl);
       // Buttons cannot contain links, buttons or embedded media: swap them for static stand-ins.
       copy.querySelectorAll('a, button').forEach(interactive => {
         const span = document.createElement('span');
@@ -253,22 +261,44 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
   overview.addEventListener('click', event => closeOnBackdrop(overview, event));
 
   // Image lightbox for enlarging product screenshots.
+  function resetImageControl(img) {
+    for (const attr of ['tabindex', 'role', 'title', 'aria-haspopup']) img.removeAttribute(attr);
+  }
+
+  function setZoom(zoomed) {
+    lightboxStage.classList.toggle('is-zoomed', zoomed);
+    zoomButton.textContent = zoomed ? ui.fitImage : ui.zoomImage;
+    lightboxStage.scrollLeft = (lightboxStage.scrollWidth - lightboxStage.clientWidth) / 2;
+    lightboxStage.scrollTop = (lightboxStage.scrollHeight - lightboxStage.clientHeight) / 2;
+    if (zoomed) lightboxStage.querySelector('[data-zoom-focus]')?.scrollIntoView({ block: 'center', inline: 'center' });
+  }
+
   function openLightbox(img) {
-    if (!lightbox || !lightboxImage) return;
-    lightboxImage.src = img.currentSrc || img.src;
-    lightboxImage.alt = img.alt;
+    // Keep the localized Studio panels and markers attached to the 3D view.
+    const content = (img.closest('.studio-screen') || img).cloneNode(true);
+    const copy = content.matches('img') ? content : content.querySelector('img');
+    resetImageControl(copy);
+    const width = img.naturalWidth || Number(img.getAttribute('width'));
+    const height = img.naturalHeight || Number(img.getAttribute('height'));
+    lightboxStage.style.setProperty('--image-width', `${width}px`);
+    lightboxStage.style.setProperty('--image-ratio', width / height);
+    lightboxStage.replaceChildren(content);
     const figure = img.closest('figure');
     const heading = figure?.querySelector('figcaption h3')?.textContent.trim();
     const desc = figure?.querySelector('figcaption p')?.textContent.trim();
     lightboxCaption.textContent = heading ? (desc ? `${heading} — ${desc}` : heading) : img.alt;
     lightbox.showModal();
+    setZoom(readingLayout.matches);
   }
   if (lightbox) {
+    zoomButton.addEventListener('click', () => setZoom(!lightboxStage.classList.contains('is-zoomed')));
+    lightbox.addEventListener('close', () => lightboxStage.replaceChildren());
     document.getElementById('close-lightbox')?.addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', event => closeOnBackdrop(lightbox, event));
     deck.querySelectorAll('.example-media img').forEach(img => {
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
+      img.setAttribute('aria-haspopup', 'dialog');
       img.title = ui.zoomImage;
       img.addEventListener('click', () => openLightbox(img));
       img.addEventListener('keydown', event => {
@@ -371,6 +401,7 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
   copyLinkButton?.addEventListener('click', async () => {
     const url = new URL(document.baseURI);
     url.search = location.search;
+    url.searchParams.delete('notes');
     url.hash = `#slide-${current + 1}`;
     try {
       await copyText(url.href);
@@ -404,6 +435,13 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
     if (!speakerNotes) return;
     speakerNotes.hidden = !open;
     if (open) updateSpeakerNotes();
+    if (!open && location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      if (url.searchParams.has('notes')) {
+        url.searchParams.delete('notes');
+        history.replaceState(history.state, '', url);
+      }
+    }
     languageLinks.forEach(link => {
       const url = new URL(link.href);
       if (open) url.searchParams.set('notes', '');
@@ -593,7 +631,10 @@ function mountViewer({ signal, switchLanguage, slideHash, notesOpen }) {
 
   let touchStart;
   deck.addEventListener('touchstart', event => {
-    touchStart = !anyModalOpen() && !event.target.closest('video, audio') && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    const localGesture = event.target.closest('video, audio') ||
+      (readingLayout.matches && event.target.closest('.quality-table-wrap'));
+    touchStart = !anyModalOpen() && !localGesture && event.touches.length === 1
+      ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
   }, { passive: true });
   deck.addEventListener('touchend', event => {
     if (!touchStart || event.touches.length || event.changedTouches.length !== 1) return;

@@ -3,10 +3,12 @@
   <div class="content">
     <h2 id="studio-examples-more-title">Locate equipment faults in 3D.</h2>
     <div class="studio-feature studio-feature-alarm">
-      <div class="example-media"><img src="{{base}}media/studio/layout-alarm.webp" width="3792" height="2352" alt="NOVA Studio demo with three conveyor alarms marked in red and yellow on the 3D layout. Active alarms appear on the right, operating metrics at the top, and wave progress at the lower left."></div>
+      <div class="example-media">
+        <!--@include partials/studio-screen.html view="alarms" src="{{base}}media/studio/layout-alarm.webp" width="3792" height="2352" alt="Studio demo showing drive alarm ERR:CNV:0253 on CV-14 at P0-L0-U48, outbound line 1."-->
+      </div>
       <ol class="studio-points">
-        <li><h3>Review active alarms</h3><p>Check the alarm type, severity, and time in the list.</p></li>
-        <li><h3>Locate the equipment in 3D</h3><p>Select an alarm and choose View location to see the affected conveyor and nearby transfer routes.</p></li>
+        <li><h3>Review the active alarm</h3><p>Select the CV-14 drive alarm raised at 13:08. Check the motor overload and breaker trip code, ERR:CNV:0253.</p></li>
+        <li><h3>Locate the conveyor in 3D</h3><p>Choose View location to find P0-L0-U48 on outbound line 1 and inspect the surrounding routes.</p></li>
       </ol>
     </div>
   </div>

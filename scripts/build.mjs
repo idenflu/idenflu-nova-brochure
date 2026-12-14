@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { briefSlides } from './brief.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
@@ -26,6 +27,7 @@ const serve = args.has('--serve');
 const watch = serve || args.has('--watch');
 const publicOnly = args.has('--public-only') || process.env.PUBLIC_ONLY === '1';
 const withPdf = args.has('--with-pdf') || process.env.WITH_PDF === '1';
+const withBrief = args.has('--with-brief');
 const clientArg = argv.find(arg => arg.startsWith('--client='))?.slice('--client='.length);
 const clientName = (clientArg ?? process.env.CLIENT ?? '').trim();
 
@@ -193,6 +195,7 @@ function build() {
   const viewer = read(path.join(src, 'viewer.js'));
   const locales = loadLocales();
   const slideFiles = validateSlideFiles(locales);
+  const briefFiles = withBrief ? briefSlides(slideFiles) : [];
 
   fs.rmSync(dist, { recursive: true, force: true });
   fs.mkdirSync(dist, { recursive: true });
@@ -201,9 +204,10 @@ function build() {
 
   const editions = locales.map(locale => {
     const slideDir = path.join(src, 'slides', locale.lang);
-    const slideHtmls = slideFiles
-      .map(file => expandIncludes(read(path.join(slideDir, file)), `slides/${locale.lang}/${file}`))
-      .filter(html => !publicOnly || !html.includes('example-placeholder'));
+    const byFile = new Map(slideFiles.map(file =>
+      [file, expandIncludes(read(path.join(slideDir, file)), `slides/${locale.lang}/${file}`)]));
+    const visible = html => !publicOnly || !html.includes('example-placeholder');
+    const slideHtmls = [...byFile.values()].filter(visible);
     if (!slideHtmls.length) throw new Error(`slides/${locale.lang}: no slides remaining after filtering`);
     slideHtmls[0] = slideHtmls[0].replace(/(<section\b[^>]*?)\s+hidden(?=[\s>])/, '$1');
     if (clientName) {
@@ -214,12 +218,25 @@ function build() {
     const depth = locale.output.split('/').length - 1;
     const base = '../'.repeat(depth);
     const ogImageUrl = siteUrl ? new URL(locale.meta.ogImage, siteUrl).href : base + locale.meta.ogImage;
-    const data = { ...locale, base, ogImageUrl };
+    const { subject, body } = locale.contact;
+    const contactHref = `mailto:sales@idenflu.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replaceAll('\n', '\r\n'))}`;
+    const briefHref = withBrief ? `${base}nova-brief-${locale.lang}.pdf` : '';
+    const data = { ...locale, base, ogImageUrl, contactHref, briefHref, briefHidden: withBrief ? '' : 'hidden' };
     const i18n = JSON.stringify(locale.ui).replaceAll('<', '\\u003c');
     const notes = JSON.stringify(locale.notes || {}).replaceAll('<', '\\u003c');
     const pdfAttr = withPdf ? ` data-pdf="${escapeHtml(`${base}nova-brochure-${locale.lang}.pdf`)}"` : '';
     const raw = { styles: '', viewer: '', translations: '', slides, i18n, notes, pdfAttr, structuredData: structuredData(locale, locales), ...languageBlocks(locale, locales) };
     const html = render(template, data, raw, locale.lang);
+    if (withBrief) {
+      // Reuse the customized cover and let the viewer renumber the selected pages.
+      const selected = briefFiles.map(file => byFile.get(file));
+      if (!selected.every(visible)) throw new Error('docs/brief.md: a selected slide is not public');
+      selected[0] = slideHtmls[0];
+      const brief = render(template, data, { ...raw, styles, viewer, translations: '{}', slides: selected.join('') }, locale.lang);
+      const out = path.join(dist, path.dirname(locale.output), 'brief.html');
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, brief);
+    }
     return { locale, data, raw, html };
   });
 
