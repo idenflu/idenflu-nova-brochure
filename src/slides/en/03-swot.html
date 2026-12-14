@@ -2,46 +2,47 @@
   <header class="topline"><span class="brand">IDENFLU<i aria-hidden="true"></i><b>NOVA</b></span><span>Operating environment</span></header>
   <div class="content">
     <div class="heading-row">
-      <h2 id="swot-title">SWOT analysis of an outbound line</h2>
-      <p>In this example, a warehouse wants to ship more orders the same day using its existing WMS and equipment.</p>
+      <h2 id="swot-title">Outbound line SWOT analysis</h2>
+      <p>A sample case for expanding same-day shipping.</p>
     </div>
-    <div class="swot-grid">
-      <article class="swot-s">
-        <span class="swot-letter" aria-hidden="true">S</span>
-        <div>
-          <span class="swot-label">Internal · Strengths</span>
-          <h3>Existing records</h3>
-          <p>The WMS stores order cutoffs. Equipment logs record what each machine did.</p>
-        </div>
-      </article>
-      <article class="swot-w">
-        <span class="swot-letter" aria-hidden="true">W</span>
-        <div>
-          <span class="swot-label">Internal · Weaknesses</span>
-          <h3>Separate views of tasks and alarms</h3>
-          <p>When CV-14 stops, operators cross-check the task list against equipment alarms to find affected work.</p>
-        </div>
-      </article>
-      <article class="swot-o">
-        <span class="swot-letter" aria-hidden="true">O</span>
-        <div>
-          <span class="swot-label">External · Opportunities</span>
-          <h3>More same-day shipments</h3>
-          <p>An extra evening pickup would let the warehouse ship late orders the same day.</p>
-        </div>
-      </article>
-      <article class="swot-t">
-        <span class="swot-letter" aria-hidden="true">T</span>
-        <div>
-          <span class="swot-label">External · Threats</span>
-          <h3>A surge near cutoff</h3>
-          <p>When orders arrive just before cutoff, even a brief stoppage can mean missing the pickup.</p>
-        </div>
-      </article>
+    <div class="swot-matrix">
+      <table aria-labelledby="swot-title">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><span aria-hidden="true">+</span> Positive factors</th>
+            <th scope="col"><span aria-hidden="true">−</span> Negative factors</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span>Internal</span></th>
+            <td class="swot-s">
+              <h3><span aria-hidden="true">S</span>Strengths</h3>
+              <ul><li>WMS cutoff data</li><li>Equipment logs</li></ul>
+            </td>
+            <td class="swot-w">
+              <h3><span aria-hidden="true">W</span>Weaknesses</h3>
+              <ul><li>Separate task and alarm data</li><li>Manual cross-checks</li></ul>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><span>External</span></th>
+            <td class="swot-o">
+              <h3><span aria-hidden="true">O</span>Opportunities</h3>
+              <ul><li>Rising demand for same-day shipping</li><li>Extra evening pickup</li></ul>
+            </td>
+            <td class="swot-t">
+              <h3><span aria-hidden="true">T</span>Threats</h3>
+              <ul><li>Late order surges</li><li>Fixed pickup times</li></ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <div class="strategy-note">
-      <strong>Where to start</strong>
-      <p>Keep the WMS. Link order cutoffs, task history and equipment alarms on outbound line 1.</p>
+    <div class="message-band">
+      <strong>With NOVA</strong>
+      <span>Keep the WMS and link order cutoffs, task history and equipment alarms on outbound line 1.</span>
     </div>
   </div>
   <footer class="footer"><span class="footer-page"></span></footer>
